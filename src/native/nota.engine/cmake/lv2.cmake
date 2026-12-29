@@ -42,6 +42,10 @@ function(nota_lv2_static name dir)
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         target_compile_definitions(${name} PRIVATE _GNU_SOURCE)
     endif()
+    if(APPLE)
+        # zix and serd assume it from _POSIX_VERSION, which macOS defines without providing it.
+        target_compile_definitions(${name} PRIVATE HAVE_POSIX_FADVISE=0)
+    endif()
     target_compile_options(${name} PRIVATE -w)
 endfunction()
 
