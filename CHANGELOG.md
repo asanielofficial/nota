@@ -24,6 +24,9 @@ Entry categories: `Added`, `Changed`, `Fixed`, `Removed`.
 
 ### Added
 
+- **LV2 plug-ins on Linux** (#74) — scan installed instruments and effects in **Settings → Plug-ins → LV2**
+  and use them like other plug-ins, with automation and saved settings. A plug-in's X11 editor opens in a
+  window; plug-ins with other editors show Nota's parameter view. Searches `LV2_PATH` or the standard folders.
 - **ARA2 plug-ins** (#668). VST3 plug-ins that support ARA2, such as pitch and timing editors, work on
   the audio clips of a track directly: no recording into the plug-in and no playing the song through first.
   - **Edit in** in an audio clip's menu lists them and puts the picked one first in the track's chain, with

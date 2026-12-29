@@ -72,3 +72,34 @@ if(NOTA_BUILD_RENDER_PROBE)
         NOTA_TEST_CLAP_DIR="${CMAKE_BINARY_DIR}/nota-clap-probe_artefacts/$<CONFIG>/CLAP"
     )
 endif()
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    set(NOTA_LV2_PROBE_DIR "${CMAKE_BINARY_DIR}/nota-lv2-probe/$<CONFIG>")
+    add_library(nota-lv2-probe MODULE Lv2Probe.cpp)
+    nota_apply_common_target_settings(nota-lv2-probe)
+    target_link_libraries(nota-lv2-probe PRIVATE nota_lv2_headers X11::X11)
+    set_target_properties(nota-lv2-probe PROPERTIES
+        PREFIX "" OUTPUT_NAME probe
+        LIBRARY_OUTPUT_DIRECTORY "${NOTA_LV2_PROBE_DIR}/nota-probe.lv2")
+    add_custom_command(TARGET nota-lv2-probe POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/lv2/manifest.ttl" "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/lv2/probe.ttl"
+        "$<TARGET_FILE_DIR:nota-lv2-probe>")
+
+    nota_add_catch2_test(catch2_test_pluginhost_lv2
+        PREFIX
+            pluginhost_lv2
+        SOURCE
+            test_pluginhost_lv2.cpp
+        LIBRARIES
+            nota_pluginhost_lv2 nota_pluginscanner_lv2 nota::dsp nota::core X11::X11)
+    add_dependencies(catch2_test_pluginhost_lv2 nota-lv2-probe)
+    target_include_directories(catch2_test_pluginhost_lv2 PRIVATE
+        "${CMAKE_SOURCE_DIR}/modules/pluginhost/include"
+        "${CMAKE_SOURCE_DIR}/modules/pluginhost/src"
+        "${CMAKE_SOURCE_DIR}/modules/pluginscanner/include"
+        "${CMAKE_SOURCE_DIR}/modules/pluginscanner/src"
+        "${CMAKE_SOURCE_DIR}/modules/lv2shared")
+    target_compile_definitions(catch2_test_pluginhost_lv2 PRIVATE
+        NOTA_PLUGINHOST_EXPORTS NOTA_PLUGINSCANNER_EXPORTS
+        NOTA_TEST_LV2_DIR="${NOTA_LV2_PROBE_DIR}")
+endif()

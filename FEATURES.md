@@ -35,7 +35,7 @@ Contents
 - **Windows** (x64): WASAPI (shared + **exclusive mode** for minimum latency) or **ASIO**
   (any installed driver; falls back to WASAPI if it can't start), WinMM MIDI, **VST3 + VST2 + CLAP** hosting. Distributed as an Inno Setup installer
   (`Nota-Setup-<version>-x64.exe`; arm64 is also built).
-- **Linux**: PulseAudio/ALSA (via miniaudio), ALSA MIDI (RtMidi), **VST3 + VST2 + CLAP** hosting.
+- **Linux**: PulseAudio/ALSA (via miniaudio), ALSA MIDI (RtMidi), **VST3 + VST2 + CLAP + LV2** hosting.
   With **Automatic** or **EGL**, Nota prefers native Wayland and falls back to X11.
   **GLX**, **Vulkan**, **CPU** and safe graphics mode require X11 or XWayland.
   Distributed as a portable **AppImage** (`Nota-<version>-<arch>`) that runs on any distro
@@ -1713,6 +1713,7 @@ audio effects after it keep running and keep their settings; saved with the proj
 
 ## Plugin hosting
 
+- **LV2** (Linux) — instruments and effects, with X11 editors or the parameter view.
 - **AU** (macOS), **CLAP**, **VST3** and **VST2** (all platforms) — instruments and effects,
   processed in fixed 64-sample blocks whatever the buffer size (64 samples of latency that
   delay compensation absorbs).
