@@ -75,6 +75,8 @@ if ($Part -ne '2') {
   Write-Host "==> Headless MiniFader drag (#1311)"
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --minifader-drag
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --track-activity
+  dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --track-solo
+  dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --edit-cursor
   Write-Host "==> Headless Mixer Devices section (#478)"
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --mixer-devices
   Write-Host "==> Headless Arrangement and clip editor regressions"
@@ -117,6 +119,7 @@ if ($Part -ne '1') {
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --held-input
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --assistant-turn
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --external-refresh
+  dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --scripts-panel
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --value-controls
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --meters
   dotnet run --project tests/Nota.ModularUiTest -c Release --no-build -- --curves

@@ -4,6 +4,7 @@
 // M1 smoke test: transport + audio graph + file playback + mixer, exercised
 // through the offline render path (no audio device needed).
 
+using Nota.Application.Tools;
 using Nota.Engine;
 using Nota.Application.Samples;
 using Nota.Infrastructure;
@@ -439,8 +440,8 @@ void CheckEngineBoundary()
     var engineAssembly = typeof(Nota.Engine.Engine).Assembly;
 
     Check(NoRef(application, "Avalonia") && application.GetReferencedAssemblies().All(reference =>
-            reference.Name is null || !reference.Name.StartsWith("Nota.", StringComparison.Ordinal) || reference.Name == "Nota.Engine"),
-        "Application only references Nota.Engine among Nota assemblies and stays Avalonia-free");
+            reference.Name is null || !reference.Name.StartsWith("Nota.", StringComparison.Ordinal) || reference.Name is "Nota.Engine" or "Nota.UI.Core"),
+        "Application only references Nota.Engine and Nota.UI.Core among Nota assemblies and stays Avalonia-free");
     Check(NoRef(presentation, "Avalonia", "Nota.Infrastructure"),
         "Presentation references neither Avalonia nor Infrastructure");
     Check(NoRef(engineAssembly, "Avalonia", "Nota."),
@@ -16566,8 +16567,8 @@ Console.WriteLine("-- MCP tools --");
 
     // ---- MIDI controllers + MIDI Learn over MCP ----
     var mcpLearnFake = new Nota.SmokeTest.FakeMidiLearn();
-    mcpLearnFake.Seed(new Nota.Mcp.MidiMappingInfo(0, "Cutoff", "Cc", 0, 74, 0, 1, false, "CC 74 · ch1"));
-    mcpLearnFake.SeedSeen(new Nota.Mcp.MidiControlSeen("CC", 0, 74, 100, 3));
+    mcpLearnFake.Seed(new MidiMappingInfo(0, "Cutoff", "Cc", 0, 74, 0, 1, false, "CC 74 · ch1"));
+    mcpLearnFake.SeedSeen(new MidiControlSeen("CC", 0, 74, 100, 3));
     var mcpMidiCtl = new Nota.Mcp.Tools.MidiControlTools(mcpEng.Midi, mcpEng.History, mcpDisp, mcpRefr, mcpLearnFake);
     var mcpMidiDevList = mcpMidiCtl.ListMidiDevices().Result;                  // no throw (0 is fine headless)
     var mcpMidiMaps = mcpMidiCtl.GetMidiMappings().Result;

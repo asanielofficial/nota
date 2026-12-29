@@ -439,7 +439,9 @@ if (args.Contains("--dialogs"))
 
 if (args.Contains("--skins"))
 {
-    SkinPreviewChecks.Run(Check, Pump);
+    int at = Array.IndexOf(args, "--shots");
+    if (at >= 0) SkinPreviewChecks.Shots(args[at + 1]);
+    else SkinPreviewChecks.Run(Check, Pump);
     return failures == 0 ? 0 : 1;
 }
 
@@ -515,6 +517,12 @@ if (args.Contains("--value-controls"))
 {
     int at = Array.IndexOf(args, "--shots");
     ValueControlChecks.Run(Check, Pump, at >= 0 && at + 1 < args.Length ? args[at + 1] : null);
+    return failures == 0 ? 0 : 1;
+}
+
+if (args.Contains("--scripts-panel"))
+{
+    ScriptsPanelChecks.Run(Check, Pump);
     return failures == 0 ? 0 : 1;
 }
 
@@ -2083,6 +2091,20 @@ if (args.Contains("--piano-roll-recording-drags"))
             $"{(session ? "Session" : "Arrangement")} {(stretch ? "stretch" : "velocity")} drag survives a recording reload before release");
         host.Close(); Pump();
     }
+    return failures == 0 ? 0 : 1;
+}
+
+if (args.Contains("--edit-cursor"))
+{
+    int at = Array.IndexOf(args, "--shots");
+    EditCursorChecks.Run(Check, Pump, scratch, at >= 0 && at + 1 < args.Length ? args[at + 1] : null);
+    return failures == 0 ? 0 : 1;
+}
+
+if (args.Contains("--track-solo"))
+{
+    int at = Array.IndexOf(args, "--shots");
+    TrackSoloChecks.Run(Check, Pump, scratch, at >= 0 && at + 1 < args.Length ? args[at + 1] : null);
     return failures == 0 ? 0 : 1;
 }
 

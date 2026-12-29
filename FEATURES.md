@@ -127,6 +127,11 @@ plug-ins, groups and returns sleep until they have something to play.
     button or the next Play.
   - **Show playhead** (P, View menu, or the arrow the ruler shows when it is off screen) —
     scrolls the arrangement to the playhead without moving it.
+  - **Edit cursor** — during playback, a click on a lane or a clip places a second, still line
+    (snapped to the grid) instead of moving the playhead. Split, Paste, automation paste, Paste
+    bounced audio and the section commands use it; without one they use the playhead. Placing it
+    pauses Follow, and an arrow on the ruler brings it back into view. It stays after Stop until
+    the next lane click; Esc removes it.
   - **Launch quantize** (Q): None … 1/16 … 4 Bars — applied when launching slots and
     scenes in Session, and when a Session audio take starts recording.
   - **Position**: clicking the readout toggles bars ↔ time (mm:ss.ms).
@@ -189,7 +194,7 @@ own window — see
   The clip menu selects or unlinks all instances of the same source. **Consolidate loops** turns MIDI repeats into notes.
   A selected time range (⇧-drag) copies, cuts, duplicates and deletes with ⌘C / ⌘X / ⌘D /
   Delete — just the covered part of each track, cut at the range edges; ⌘V pastes clips or a
-  range at the playhead onto the track clicked last (a range replaces what it lands on).
+  range at the edit cursor or playhead onto the track clicked last (a range replaces what it lands on).
   **Duplicate time** (⌘⇧D) copies a selected time range right after itself and **Insert
   silence** (⌘⇧I) opens a gap of its length, across the whole song — clips and automation
   after it move right, clips crossing it are cut (Edit menu and the range's right-click menu).
@@ -387,6 +392,11 @@ own window — see
   arms that track alone, ⌘-click arms several; **Transport ▸ Auto-arm selected track** (off by
   default) arms the instrument track you select.
   Double-click resets to the default.
+- **Solo and Mute show what is heard**, the same in the Arrangement, Mixer and Session: while something
+  is soloed, M is tinted on every track the solo silences, and a click on a tinted M clears every solo.
+  Clips that aren't heard are dimmed in the Arrangement and stay editable. Alt-click S solos a track
+  alone. **Solo safe** (Shift-click S, or the track menu; also over MCP) keeps a track audible while
+  others are soloed; saved with the project.
 - **Mixer** (**View → Mixer**, ⌘⇧M / Ctrl+Shift+M, or the toolbar's **Mixer** button after
   Automation, which reads as on while the Mixer is shown, docked or in its window): a strip
   per track in the Arrangement's order — each group, then its tracks — then the returns,
@@ -2496,6 +2506,12 @@ security boundary or make the session read-only.
 - **Release CI**: a GitHub Actions workflow builds and packages every target (x64 + arm64
   across macOS, Windows and Linux) on a `vX.Y.Z` release tag, and drafts the GitHub release
   with the curated `release-notes/X.Y.Z.en.md` as its body.
+- **Nota.UI**: the colour themes, styles, icons and shared controls are a separate library for
+  Avalonia apps, with the four built-in themes, an app's own accent and its own theme file.
+  Knobs, sliders, faders, wheels and number boxes bind their value, range and default, and
+  report where a change begins and ends, so an app can make it one undo step.
+  The **Nota.UI Showcase** app (`showcase/`) shows the palettes, type, text states, shapes,
+  icons and each control in every state, with code to copy.
 - **Tests**: an engine smoke test after every build, and a performance gate on engine
   pull requests: instruction counts (fails above 1%) and timing (above 15%) per scenario
   against the base branch, plus an idle-CPU check on all three OSes

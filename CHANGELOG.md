@@ -27,6 +27,26 @@ Entry categories: `Added`, `Changed`, `Fixed`, `Removed`.
 - **LV2 plug-ins on Linux** (#74) — scan installed instruments and effects in **Settings → Plug-ins → LV2**
   and use them like other plug-ins, with automation and saved settings. A plug-in's X11 editor opens in a
   window; plug-ins with other editors show Nota's parameter view. Searches `LV2_PATH` or the standard folders.
+- **Edit cursor** (#1560). Cut and paste in the Arrangement while the song plays: click a lane or a clip
+  during playback to place a second, still line there. Split and Paste use it instead of the moving playhead.
+  - Placing it pauses Follow, so the place stays in view. When it is out of view, its arrow on the ruler
+    brings it back.
+  - It stays after Stop, until the next click on a lane. **Esc** removes it. Without it, edits go to the
+    playhead as before.
+- **Nota.UI** (#1557). Nota's colour themes, styles, icons and basic controls are now a library of
+  their own that other Avalonia apps can build on. A new gallery app, **Nota.UI Showcase**, shows the
+- **Nota.UI** (#1557). Nota's colour themes, styles, icons, knobs, sliders, faders, number boxes and
+  other shared controls are now a library of their own that other Avalonia apps can build on. A new gallery app, **Nota.UI Showcase**, shows the
+  palettes, type, text states, icons and each control in every state, with its code. Nota looks and
+  works as before.
+- **Solo and Mute show what you hear** (#370). In the Arrangement, the Mixer and Session:
+  - While something is soloed, **M** is tinted on every track the solo silences. Click a tinted M to clear
+    every solo. A track's own mute keeps its solid colour and is not touched.
+  - Clips you can't hear are dimmed in the Arrangement, more lightly than on a track that is off. They can
+    still be edited.
+  - Alt-click **S** solos that track alone; again clears it.
+  - **Solo safe**: Shift-click S, or the track menu, keeps a track audible while others are soloed, such as
+    a reverb or a guide vocal. S shows a shield. It is saved with the project.
 - **ARA2 plug-ins** (#668). VST3 plug-ins that support ARA2, such as pitch and timing editors, work on
   the audio clips of a track directly: no recording into the plug-in and no playing the song through first.
   - **Edit in** in an audio clip's menu lists them and puts the picked one first in the track's chain, with
