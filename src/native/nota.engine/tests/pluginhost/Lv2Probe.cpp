@@ -144,8 +144,12 @@ struct Ui {
 LV2UI_Handle uiInstantiate(const LV2UI_Descriptor*, const char*, const char*, LV2UI_Write_Function write,
     LV2UI_Controller controller, LV2UI_Widget* widget, const LV2_Feature* const* features) {
     Window parent = 0;
+    void* dsp = nullptr; // required, as JUCE-built editors require it
     for (auto f = features; *f; ++f)
         if (!std::strcmp((*f)->URI, LV2_UI__parent)) parent = reinterpret_cast<Window>((*f)->data);
+    for (auto f = features; *f; ++f)
+        if (!std::strcmp((*f)->URI, "http://lv2plug.in/ns/ext/instance-access")) dsp = (*f)->data;
+    if (!dsp || static_cast<const Probe*>(dsp)->synth) return nullptr;
     auto* ui = new Ui();
     ui->display = XOpenDisplay(nullptr);
     if (!ui->display || !parent) {

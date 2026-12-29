@@ -7,6 +7,8 @@
 #include "backends/lv2/Lv2Urids.h"
 
 #include <lv2/atom/atom.h>
+#include <lv2/data-access/data-access.h>
+#include <lv2/instance-access/instance-access.h>
 #include <lv2/options/options.h>
 
 #include <X11/Xlib.h>
@@ -31,7 +33,8 @@ std::string filePath(const LilvNode* node) {
 // A UI that needs more than this would open as an empty window, so the parameter view serves instead.
 bool uiSupported(LilvWorld* world, const LilvNode* ui) {
     static constexpr std::string_view known[] = {LV2_URID__map, LV2_URID__unmap, LV2_OPTIONS__options, LV2_UI__parent,
-        LV2_UI__resize, LV2_UI__idleInterface, LV2_UI__fixedSize, LV2_UI__noUserResize};
+        LV2_UI__resize, LV2_UI__idleInterface, LV2_UI__fixedSize, LV2_UI__noUserResize, LV2_INSTANCE_ACCESS_URI,
+        LV2_DATA_ACCESS_URI};
     lilv_world_load_resource(world, ui);
     const auto requires_ = lv2model::uri(world, LV2_CORE__requiredFeature);
     const lv2model::Nodes features(lilv_world_find_nodes(world, ui, requires_.get(), nullptr));
@@ -60,8 +63,9 @@ void Lv2Editor::discover(LilvWorld* world, const LilvPlugin* plugin) {
 }
 
 bool Lv2Editor::open(void* parent, IHostedPluginInstance::EditorResizeCallback onResize) {
-    if (!available() || !parent) return false;
+    if (!available() || !parent || !owner_.dspHandle()) return false;
     close();
+    parent_ = parent;
     std::string error;
     if (!module_.open(binary_, false, error)) return false;
     const auto entry = reinterpret_cast<LV2UI_DescriptorFunction>(module_.symbol("lv2ui_descriptor"));
@@ -88,11 +92,13 @@ bool Lv2Editor::open(void* parent, IHostedPluginInstance::EditorResizeCallback o
                    if (self.onResize_) self.onResize_(w, ht);
                    return 0;
                }};
+    dataAccess_ = {owner_.dspExtensionData()};
     const LV2_Feature features[] = {{LV2_URID__map, &u.mapFeature}, {LV2_URID__unmap, &u.unmapFeature},
         {LV2_UI__parent, parent}, {LV2_UI__resize, &resize_}, {LV2_UI__idleInterface, nullptr},
-        {LV2_OPTIONS__options, owner_.options()}};
-    const LV2_Feature* list[] = {
-        &features[0], &features[1], &features[2], &features[3], &features[4], &features[5], nullptr};
+        {LV2_OPTIONS__options, owner_.options()}, {LV2_INSTANCE_ACCESS_URI, owner_.dspHandle()},
+        {LV2_DATA_ACCESS_URI, &dataAccess_}};
+    const LV2_Feature* list[] = {&features[0], &features[1], &features[2], &features[3], &features[4], &features[5],
+        &features[6], &features[7], nullptr};
 
     LV2UI_Widget widget = nullptr;
     handle_ = descriptor_->instantiate(
@@ -126,6 +132,19 @@ bool Lv2Editor::open(void* parent, IHostedPluginInstance::EditorResizeCallback o
     open_.store(true, std::memory_order_release);
     idle();
     return true;
+}
+
+bool Lv2Editor::suspend() {
+    if (!isOpen()) return false;
+    auto resized = std::move(onResize_);
+    close();
+    onResize_ = std::move(resized);
+    return true;
+}
+
+void Lv2Editor::resume() {
+    auto resized = std::move(onResize_);
+    open(parent_, std::move(resized));
 }
 
 void Lv2Editor::close() {

@@ -10,6 +10,9 @@
 @prefix urid: <http://lv2plug.in/ns/ext/urid#> .
 @prefix work: <http://lv2plug.in/ns/ext/worker#> .
 
+<urn:nota:probe:ui>
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/instance-access>, urid:map .
+
 <urn:nota:probe:gain>
     a lv2:Plugin, lv2:AmplifierPlugin ;
     doap:name "Nota LV2 Gain" ;

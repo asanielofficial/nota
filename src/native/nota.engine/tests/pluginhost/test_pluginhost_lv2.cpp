@@ -173,6 +173,9 @@ TEST_CASE("LV2 X11 editor embeds, reports its size and relays edits") {
         CHECK(width == 320);
         CHECK(height == 200);
         CHECK(plugin->paramGet(0) == Catch::Approx(0.75f));
+        // A rate change replaces the instance the editor points into; the editor follows it.
+        REQUIRE(plugin->prepare(i % 2 ? 48000.0 : 96000.0, 64));
+        plugin->idleEditor();
         plugin->detachNativeEditor();
         XSync(display, False);
         Window root = 0, up = 0, *children = nullptr;

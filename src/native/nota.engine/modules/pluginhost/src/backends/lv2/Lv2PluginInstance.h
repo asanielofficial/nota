@@ -105,6 +105,10 @@ class Lv2PluginInstance final : public IHostedPluginInstance {
     void idleEditor() override { editor_.idle(); }
 
     // For the editor.
+    void* dspHandle() const noexcept { return instance_ ? lilv_instance_get_handle(instance_) : nullptr; }
+    auto dspExtensionData() const noexcept {
+        return instance_ ? lilv_instance_get_descriptor(instance_)->extension_data : nullptr;
+    }
     LV2_Options_Option* options() noexcept { return options_.data(); }
     uint32_t portCount() const noexcept { return static_cast<uint32_t>(ports_.list.size()); }
     int32_t paramOfPort(uint32_t port) const;

@@ -8,6 +8,7 @@
 #include "nota/core/DynamicModule.h"
 #include "nota/pluginhost/IHostedPluginInstance.h"
 
+#include <lv2/data-access/data-access.h>
 #include <lv2/ui/ui.h>
 
 #include <array>
@@ -33,6 +34,9 @@ class Lv2Editor {
     bool available() const noexcept { return !binary_.empty(); }
     bool open(void* parent, IHostedPluginInstance::EditorResizeCallback onResize);
     void close();
+    /// Closes an open editor, remembering where it was; resume() reopens it there.
+    bool suspend();
+    void resume();
     void idle();
     bool size(int32_t& width, int32_t& height) const;
 
@@ -50,6 +54,8 @@ class Lv2Editor {
     const LV2UI_Idle_Interface* idle_ = nullptr;
     LV2UI_Handle handle_ = nullptr;
     LV2UI_Resize resize_{};
+    LV2_Extension_Data_Feature dataAccess_{};
+    void* parent_ = nullptr;
     IHostedPluginInstance::EditorResizeCallback onResize_;
     int32_t width_ = 0, height_ = 0;
     std::vector<float> sent_;

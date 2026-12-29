@@ -253,6 +253,8 @@ bool Lv2PluginInstance::prepare(double sampleRate, int32_t maxBlockSize) {
     // LV2 fixes rate and block length at instantiation, so rebuild and carry the state across.
     std::vector<uint8_t> state;
     const bool saved = instance_ && captureState(state);
+    // An editor may hold a pointer into the old instance, so it goes first and returns after.
+    const bool reopen = editor_.suspend();
     destroyInstance();
     rate_ = sampleRate;
     maxFrames_ = maxBlockSize;
@@ -267,6 +269,7 @@ bool Lv2PluginInstance::prepare(double sampleRate, int32_t maxBlockSize) {
             lilv_state_free(restored);
         }
     }
+    if (reopen) editor_.resume();
     return true;
 }
 
