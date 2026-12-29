@@ -35,7 +35,7 @@ function(nota_lv2_static name dir)
     endforeach()
     add_library(${name} STATIC ${sources})
     set_target_properties(${name} PROPERTIES
-        C_STANDARD 11 C_EXTENSIONS ON
+        C_STANDARD 99 C_EXTENSIONS ON # as upstream; MSVC rejects zix's static initialisers as C11
         POSITION_INDEPENDENT_CODE ON C_VISIBILITY_PRESET hidden)
     target_include_directories(${name} SYSTEM PUBLIC "${dir}/include")
     target_include_directories(${name} PRIVATE "${dir}/src")
