@@ -24,9 +24,10 @@ Entry categories: `Added`, `Changed`, `Fixed`, `Removed`.
 
 ### Added
 
-- **LV2 plug-ins on Linux** (#74) — scan installed instruments and effects in **Settings → Plug-ins → LV2**
-  and use them like other plug-ins, with automation and saved settings. A plug-in's X11 editor opens in a
-  window; plug-ins with other editors show Nota's parameter view. Searches `LV2_PATH` or the standard folders.
+- **LV2 plug-ins** (#74) — on Windows, macOS and Linux, scan installed instruments and effects in
+  **Settings → Plug-ins → LV2** and use them like other plug-ins, with automation and saved settings. A
+  plug-in's native editor (Win32, Cocoa or X11) opens in a window; plug-ins with other editors show Nota's
+  parameter view. Searches `LV2_PATH` or the standard folders.
 - **Edit cursor** (#1560). Cut and paste in the Arrangement while the song plays: click a lane or a clip
   during playback to place a second, still line there. Split and Paste use it instead of the moving playhead.
   - Placing it pauses Follow, so the place stays in view. When it is out of view, its arrow on the ruler

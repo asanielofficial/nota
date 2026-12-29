@@ -3,6 +3,7 @@
 //
 // Drives the LV2 scan and host backends against the probe bundle, without JUCE.
 
+#include "Lv2TestWindow.h"
 #include "backends/lv2/Lv2HostBackend.h"
 #include "backends/lv2/Lv2ScanBackend.h"
 #include "nota/dsp/PluginContracts.h"
@@ -12,8 +13,6 @@
 #include "nota/pluginhost/PluginHostBackendRegistry.h"
 #include "nota/pluginscanner/IPluginFormatBackend.h"
 #include "nota/pluginscanner/PluginFormatRegistry.h"
-
-#include <X11/Xlib.h>
 
 #include <array>
 #include <chrono>
@@ -157,17 +156,15 @@ TEST_CASE("LV2 instrument starts and stops notes at their offsets") {
     CHECK(out[40] == 0.0f);
 }
 
-TEST_CASE("LV2 X11 editor embeds, reports its size and relays edits") {
-    Display* display = XOpenDisplay(nullptr);
-    if (!display) SKIP("no X display");
-    const Window parent = XCreateSimpleWindow(display, DefaultRootWindow(display), 0, 0, 400, 300, 0, 0, 0);
-    XMapWindow(display, parent);
-    XSync(display, False);
+TEST_CASE("LV2 native editor embeds, reports its size and relays edits") {
+    Lv2TestWindow parent;
+    if (!parent.handle()) SKIP("no display");
     auto plugin = create("LV2:urn:nota:probe:gain");
     REQUIRE(plugin->hasEditor());
     for (int i = 0; i < 10; ++i) {
-        REQUIRE(plugin->attachNativeEditor(reinterpret_cast<void*>(parent), {}));
+        REQUIRE(plugin->attachNativeEditor(parent.handle(), {}));
         plugin->idleEditor();
+        CHECK(parent.childCount() == 1);
         int32_t width = 0, height = 0;
         REQUIRE(plugin->preferredEditorSize(width, height));
         CHECK(width == 320);
@@ -177,13 +174,6 @@ TEST_CASE("LV2 X11 editor embeds, reports its size and relays edits") {
         REQUIRE(plugin->prepare(i % 2 ? 48000.0 : 96000.0, 64));
         plugin->idleEditor();
         plugin->detachNativeEditor();
-        XSync(display, False);
-        Window root = 0, up = 0, *children = nullptr;
-        unsigned count = 0;
-        REQUIRE(XQueryTree(display, parent, &root, &up, &children, &count));
-        if (children) XFree(children);
-        CHECK(count == 0);
+        CHECK(parent.childCount() == 0);
     }
-    XDestroyWindow(display, parent);
-    XCloseDisplay(display);
 }

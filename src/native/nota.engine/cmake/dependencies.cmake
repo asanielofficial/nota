@@ -153,6 +153,4 @@ if(NOTA_BUILD_TESTS)
     )
 endif()
 
-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    include("${CMAKE_CURRENT_LIST_DIR}/lv2.cmake")
-endif()
+include("${CMAKE_CURRENT_LIST_DIR}/lv2.cmake")

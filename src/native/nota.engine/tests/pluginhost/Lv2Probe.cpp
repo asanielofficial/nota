@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 Nota DAW Team and contributors. See AUTHORS and LICENSES/.
 //
-// Lv2Probe — a gain effect, a gate "synth" and an X11 UI that expose what the host delivered.
+// Lv2Probe — a gain effect, a gate "synth" and a native UI that expose what the host delivered.
+
+#include "Lv2ProbeUi.h"
 
 #include <lv2/atom/util.h>
 #include <lv2/core/lv2.h>
@@ -11,8 +13,6 @@
 #include <lv2/ui/ui.h>
 #include <lv2/urid/urid.h>
 #include <lv2/worker/worker.h>
-
-#include <X11/Xlib.h>
 
 #include <cstdint>
 #include <cstring>
@@ -136,42 +136,26 @@ const void* extensionData(const char* uri) {
     return nullptr;
 }
 
-struct Ui {
-    Display* display = nullptr;
-    Window window = 0;
-};
-
 LV2UI_Handle uiInstantiate(const LV2UI_Descriptor*, const char*, const char*, LV2UI_Write_Function write,
     LV2UI_Controller controller, LV2UI_Widget* widget, const LV2_Feature* const* features) {
-    Window parent = 0;
+    void* parent = nullptr;
     void* dsp = nullptr; // required, as JUCE-built editors require it
     for (auto f = features; *f; ++f)
-        if (!std::strcmp((*f)->URI, LV2_UI__parent)) parent = reinterpret_cast<Window>((*f)->data);
+        if (!std::strcmp((*f)->URI, LV2_UI__parent)) parent = (*f)->data;
     for (auto f = features; *f; ++f)
         if (!std::strcmp((*f)->URI, "http://lv2plug.in/ns/ext/instance-access")) dsp = (*f)->data;
     if (!dsp || static_cast<const Probe*>(dsp)->synth) return nullptr;
-    auto* ui = new Ui();
-    ui->display = XOpenDisplay(nullptr);
-    if (!ui->display || !parent) {
-        if (ui->display) XCloseDisplay(ui->display);
-        delete ui;
-        return nullptr;
-    }
-    ui->window = XCreateSimpleWindow(ui->display, parent, 0, 0, 320, 200, 0, 0, 0);
-    XMapWindow(ui->display, ui->window);
-    XSync(ui->display, False);
-    *widget = reinterpret_cast<LV2UI_Widget>(ui->window);
+    void* view = parent ? probeUiCreate(parent) : nullptr;
+    if (!view) return nullptr;
+    *widget = view;
     // A user gesture for the host to pick up: set Gain to 1.5.
     const float gain = 1.5f;
     write(controller, 2, sizeof gain, 0, &gain);
-    return ui;
+    return view;
 }
 
 void uiCleanup(LV2UI_Handle h) {
-    auto* ui = static_cast<Ui*>(h);
-    XDestroyWindow(ui->display, ui->window);
-    XCloseDisplay(ui->display);
-    delete ui;
+    probeUiDestroy(h);
 }
 
 } // namespace

@@ -75,18 +75,36 @@ class Lv2ScanBackend final : public IPluginFormatBackend {
     Paths defaultSearchPaths() const override {
         Paths paths;
         // LV2_PATH replaces the standard folders, as in other LV2 hosts.
+#if defined(_WIN32)
+        if (const wchar_t* env = ::_wgetenv(L"LV2_PATH"); env && *env) {
+            std::wistringstream input(env);
+            for (std::wstring path; std::getline(input, path, L';');)
+                if (!path.empty()) append(paths, fs::path(path));
+            return paths;
+        }
+        if (const wchar_t* dir = ::_wgetenv(L"APPDATA")) append(paths, fs::path(dir) / "LV2");
+        if (const wchar_t* dir = ::_wgetenv(L"COMMONPROGRAMFILES")) append(paths, fs::path(dir) / "LV2");
+#else
         if (const char* env = std::getenv("LV2_PATH"); env && *env) {
             std::istringstream input(env);
             for (std::string path; std::getline(input, path, ':');)
                 if (!path.empty()) append(paths, core::utf8ToPath(path));
             return paths;
         }
-        if (const char* home = std::getenv("HOME")) append(paths, fs::path(home) / ".lv2");
+        const char* home = std::getenv("HOME");
+#if defined(__APPLE__)
+        if (home) append(paths, fs::path(home) / "Library/Audio/Plug-Ins/LV2");
+#endif
+        if (home) append(paths, fs::path(home) / ".lv2");
+#if defined(__APPLE__)
+        append(paths, "/Library/Audio/Plug-Ins/LV2");
+#endif
         append(paths, "/usr/local/lib/lv2");
         append(paths, "/usr/lib/lv2");
         std::error_code ec;
         for (const char* dir : {"/usr/lib64/lv2", "/usr/lib/x86_64-linux-gnu/lv2", "/usr/lib/aarch64-linux-gnu/lv2"})
             if (fs::is_directory(dir, ec)) append(paths, dir);
+#endif
         return paths;
     }
 

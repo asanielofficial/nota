@@ -50,7 +50,7 @@ inline World loadBundle(const std::string& directory) {
     World world(lilv_world_new());
     if (!world) return world;
     std::string path = directory;
-    if (path.empty() || path.back() != '/') path += '/';
+    if (path.empty() || (path.back() != '/' && path.back() != '\\')) path += '/';
     const Node bundle(lilv_new_file_uri(world.get(), nullptr, path.c_str()));
     if (!bundle) return {};
     lilv_world_load_bundle(world.get(), bundle.get());

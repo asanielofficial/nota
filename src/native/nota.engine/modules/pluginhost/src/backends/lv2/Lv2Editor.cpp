@@ -3,6 +3,7 @@
 
 #include "backends/lv2/Lv2Editor.h"
 
+#include "backends/lv2/Lv2EditorView.h"
 #include "backends/lv2/Lv2PluginInstance.h"
 #include "backends/lv2/Lv2Urids.h"
 
@@ -10,8 +11,6 @@
 #include <lv2/data-access/data-access.h>
 #include <lv2/instance-access/instance-access.h>
 #include <lv2/options/options.h>
-
-#include <X11/Xlib.h>
 
 #include <algorithm>
 #include <cmath>
@@ -48,11 +47,11 @@ bool uiSupported(LilvWorld* world, const LilvNode* ui) {
 } // namespace
 
 void Lv2Editor::discover(LilvWorld* world, const LilvPlugin* plugin) {
-    const auto x11 = lv2model::uri(world, LV2_UI__X11UI);
+    const auto native = lv2model::uri(world, nativeUiClass());
     LilvUIs* uis = lilv_plugin_get_uis(plugin);
     LILV_FOREACH(uis, i, uis) {
         const LilvUI* ui = lilv_uis_get(uis, i);
-        if (!lilv_ui_is_a(ui, x11.get()) || !uiSupported(world, lilv_ui_get_uri(ui))) continue;
+        if (!lilv_ui_is_a(ui, native.get()) || !uiSupported(world, lilv_ui_get_uri(ui))) continue;
         plugin_ = lilv_node_as_uri(lilv_plugin_get_uri(plugin));
         uri_ = lilv_node_as_uri(lilv_ui_get_uri(ui));
         bundle_ = filePath(lilv_ui_get_bundle_uri(ui));
@@ -116,16 +115,13 @@ bool Lv2Editor::open(void* parent, IHostedPluginInstance::EditorResizeCallback o
     idle_ = descriptor_->extension_data
                 ? static_cast<const LV2UI_Idle_Interface*>(descriptor_->extension_data(LV2_UI__idleInterface))
                 : nullptr;
-    // Take the window's size when the UI did not ask for one.
+    adopted_ = widget && attachWidget(parent, widget) ? widget : nullptr;
+    // Take the widget's size when the UI did not ask for one.
     if ((!width_ || !height_) && widget) {
-        if (Display* display = XOpenDisplay(nullptr)) {
-            XWindowAttributes attributes{};
-            XSync(display, False);
-            if (XGetWindowAttributes(display, reinterpret_cast<Window>(widget), &attributes)) {
-                width_ = attributes.width;
-                height_ = attributes.height;
-            }
-            XCloseDisplay(display);
+        int w = 0, h = 0;
+        if (widgetSize(widget, w, h) && w > 0 && h > 0) {
+            width_ = w;
+            height_ = h;
         }
     }
     sent_.assign(owner_.portCount(), std::numeric_limits<float>::quiet_NaN());
@@ -149,6 +145,8 @@ void Lv2Editor::resume() {
 
 void Lv2Editor::close() {
     open_.store(false, std::memory_order_release);
+    if (adopted_) detachWidget(adopted_);
+    adopted_ = nullptr;
     if (handle_ && descriptor_ && descriptor_->cleanup) descriptor_->cleanup(handle_);
     handle_ = nullptr;
     descriptor_ = nullptr;

@@ -3,7 +3,7 @@
 #
 # LV2 hosting stack (ISC, specs/156-lv2-backend): the LV2 headers plus lilv and the libraries it is
 # built on. Upstream builds with Meson, so the few C sources are compiled here as static, hidden
-# targets. Linux only; consumed privately by the two LV2 backends.
+# targets; consumed privately by the two LV2 backends.
 
 enable_language(C)
 
@@ -39,14 +39,28 @@ function(nota_lv2_static name dir)
         POSITION_INDEPENDENT_CODE ON C_VISIBILITY_PRESET hidden)
     target_include_directories(${name} SYSTEM PUBLIC "${dir}/include")
     target_include_directories(${name} PRIVATE "${dir}/src")
-    target_compile_definitions(${name} PRIVATE _GNU_SOURCE)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        target_compile_definitions(${name} PRIVATE _GNU_SOURCE)
+    endif()
     target_compile_options(${name} PRIVATE -w)
 endfunction()
 
+if(WIN32)
+    set(nota_zix_platform win32/environment_win32.c win32/filesystem_win32.c win32/sem_win32.c
+        win32/system_win32.c win32/thread_win32.c win32/win32_util.c)
+else()
+    set(nota_zix_platform posix/environment_posix.c posix/filesystem_posix.c posix/system_posix.c
+        posix/thread_posix.c)
+    if(APPLE)
+        list(APPEND nota_zix_platform darwin/sem_darwin.c)
+    else()
+        list(APPEND nota_zix_platform posix/sem_posix.c)
+    endif()
+endif()
+
 nota_lv2_static(nota_zix "${zix_SOURCE_DIR}"
     allocator.c btree.c bump_allocator.c digest.c errno_status.c filesystem.c hash.c path.c ring.c
-    status.c string_view.c system.c tree.c posix/environment_posix.c posix/filesystem_posix.c
-    posix/sem_posix.c posix/system_posix.c posix/thread_posix.c)
+    status.c string_view.c system.c tree.c ${nota_zix_platform})
 target_compile_definitions(nota_zix PUBLIC ZIX_STATIC)
 target_compile_definitions(nota_zix PRIVATE ZIX_INTERNAL)
 

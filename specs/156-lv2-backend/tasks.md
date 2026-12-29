@@ -16,3 +16,6 @@
 - [ ] T011 Manual check with installed third-party plug-ins and their editors
 - [ ] T012 Performance gate
 - [ ] T013 User documentation in `nota-docs`
+- [x] T014 Build lilv, the scanner and the host on Windows and macOS, with their standard search folders
+- [x] T015 Win32 and Cocoa editors, with a test UI for each platform
+- [ ] T016 Manual check of third-party plug-ins on Windows

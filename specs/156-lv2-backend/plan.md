@@ -20,11 +20,11 @@ and `nix/nix-deps.json`.
 
 ## Sequence
 
-1. Dependencies and a test bundle (one instrument, one effect), Linux only.
+1. Dependencies and a test bundle (one instrument, one effect); Linux first.
 2. Scanner: discover bundle folders, read metadata through lilv in the worker.
 3. Host: instantiate, connect ports, convert MIDI and transport to atoms, run the worker extension.
 4. Parameters and state, keyed by port symbol.
-5. X11 UI: embed, idle, resize, port events both directions, clean teardown.
+5. Native UI (X11 first, then Win32 and Cocoa): embed, idle, resize, port events both directions, clean teardown.
 6. Docs (FEATURES, ARCHITECTURE, BUILD, CHANGELOG), smoke coverage and the Linux build gate.
 
 ## Risks

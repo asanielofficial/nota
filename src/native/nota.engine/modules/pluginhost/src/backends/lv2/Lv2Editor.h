@@ -22,7 +22,7 @@ namespace nota::pluginhost::detail::lv2 {
 
 class Lv2PluginInstance;
 
-/// The plug-in's own X11 UI, embedded in a window Nota owns. UI thread only.
+/// The plug-in's own native UI (X11, Win32 or Cocoa), embedded in a window Nota owns. UI thread only.
 class Lv2Editor {
   public:
     explicit Lv2Editor(Lv2PluginInstance& owner) : owner_(owner) {}
@@ -56,6 +56,7 @@ class Lv2Editor {
     LV2UI_Resize resize_{};
     LV2_Extension_Data_Feature dataAccess_{};
     void* parent_ = nullptr;
+    void* adopted_ = nullptr; // a widget the host itself put into parent_
     IHostedPluginInstance::EditorResizeCallback onResize_;
     int32_t width_ = 0, height_ = 0;
     std::vector<float> sent_;
