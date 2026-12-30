@@ -20,6 +20,11 @@ the GitHub release and the news posts — comes from the curated, summarised
 
 Entry categories: `Added`, `Changed`, `Fixed`, `Removed`.
 
+### Fixed
+
+- **VST2 plug-in windows on scaled displays** (#74): the window now matches the size of the plug-in's
+  editor instead of being enlarged a second time by the display scale.
+
 ## [Unreleased]
 
 ### Added
