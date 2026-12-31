@@ -29,7 +29,6 @@ internal static class InstrumentTabStrip
                 Padding = new Thickness(8, 0), BorderThickness = new Thickness(0, 0, 0, 2),
                 Cursor = new Cursor(StandardCursorType.Hand), Child = tb,
             };
-            cell.BindResource(Border.BorderThicknessProperty, "Chrome.TabLine");   // on top in Gel and Glass
             cell.PointerPressed += (_, e) =>
             {
                 if (!e.GetCurrentPoint(cell).Properties.IsLeftButtonPressed) return;
@@ -48,6 +47,7 @@ internal static class InstrumentTabStrip
                 bool on = i == selected;
                 tabCells[i].Background = on ? NotaPalette.SurfaceRaised : Brushes.Transparent;
                 tabCells[i].BorderBrush = on ? Brass : Brushes.Transparent;
+                tabCells[i].Classes.Set("tabOn", on);   // Gel and Glass add a line on top
                 tabTexts[i].Foreground = on ? TextPrimary : TextTertiary;
                 tabTexts[i].FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
                 bodies[i].IsVisible = on;

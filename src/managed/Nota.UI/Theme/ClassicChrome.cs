@@ -75,12 +75,11 @@ internal static class ClassicChrome
         res["Chrome.Title"] = NotaPalette.DeviceHeader;
         res["Chrome.TitleText"] = NotaPalette.TextPrimary;
         res["Chrome.TitleSub"] = NotaPalette.TextTertiary;
-        // Overlays and the tab accent line: nothing, and the ordinary underline.
+        // The title and window overlays: clear.
         res["Chrome.TitleGloss"] = Brushes.Transparent;
         res["Chrome.TitleStreak"] = Brushes.Transparent;
         res["Chrome.WindowGradient"] = Brushes.Transparent;
         res["Chrome.WindowSheen"] = Brushes.Transparent;
-        res["Chrome.TabLine"] = new Thickness(0, 0, 0, 2);
         if (Find(theme) is not { } p) return;
 
         res["Chrome.Title"] = Title(p);
@@ -98,7 +97,6 @@ internal static class ClassicChrome
         // Strengths after Classic-Look's effects table; reflections are halved on dark themes.
         bool glass = p.Style == ChromeStyle.Glass, dark = theme.IsDark;
         Color White(double a) => Alpha(p["gloss"], a);
-        res["Chrome.TabLine"] = new Thickness(0, 3, 0, 0);
         res["Chrome.TitleGloss"] = glass
             ? Vertical((White(dark ? .08 : .33), 0), (White(dark ? .08 : .33), .5), (White(0), .5), (White(0), 1))
             : Vertical((White(dark ? .09 : .18), 0), (White(0), .45), (White(0), 1));
@@ -273,12 +271,15 @@ internal static class ClassicChrome
         Add(x => x.OfType<Menu>().Child().OfType<MenuItem>().Class(":selected").Template().OfType<Border>().Name("PART_LayoutRoot"),
             new Setter(Border.BackgroundProperty, NotaPalette.SurfaceRaised));
 
-        // Gel and Glass tabs carry their accent line on top.
+        // Gel and Glass tabs carry an accent line on top, drawn as a shadow so nothing moves.
         if (p.Style != ChromeStyle.Bevel)
+        {
+            Add(x => x.OfType<Border>().Class("tabOn"),
+                new Setter(Border.BoxShadowProperty, new BoxShadows(new BoxShadow { IsInset = true, OffsetY = 3, Color = accent })));
             Add(x => x.OfType<TabItem>().Template().OfType<Border>().Name("PART_SelectedPipe"),
                 new Setter(Layoutable.VerticalAlignmentProperty, VerticalAlignment.Top),
-                new Setter(Layoutable.HeightProperty, 3d),
                 new Setter(Border.BackgroundProperty, new SolidColorBrush(accent)));
+        }
         return styles;
     }
 }
