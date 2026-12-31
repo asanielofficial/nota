@@ -1,0 +1,19 @@
+{
+  "style": "bevel",
+  "light": "#4a4a4a",
+  "shadow": "#1a1a1a",
+  "dark": "#000000",
+  "edge": "#707070",
+  "border": "#707070",
+  "buttonTop": "#3c3c3c",
+  "buttonBottom": "#3c3c3c",
+  "hover": "#3c3c3c",
+  "title1": "#101850",
+  "title2": "#2a5a8a",
+  "titleText": "#ffffff",
+  "buttonLine": "#6D8FC2",
+  "gloss": "#33FFFFFF",
+  "glossClear": "#00FFFFFF",
+  "rim": "#33FFFFFF",
+  "shade": "#000000"
+}

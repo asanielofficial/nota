@@ -1,0 +1,19 @@
+{
+  "style": "gel",
+  "light": "#f6f5ee",
+  "shadow": "#aca899",
+  "dark": "#716f64",
+  "edge": "#ffffff",
+  "border": "#7f9db9",
+  "buttonTop": "#ffffff",
+  "buttonBottom": "#e3e1d4",
+  "hover": "#f8b331",
+  "title1": "#3a93ff",
+  "title2": "#0053e1",
+  "titleText": "#ffffff",
+  "buttonLine": "#24518F",
+  "gloss": "#66FFFFFF",
+  "glossClear": "#00FFFFFF",
+  "rim": "#AAFFFFFF",
+  "shade": "#000000"
+}

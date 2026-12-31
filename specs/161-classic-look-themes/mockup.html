@@ -1,0 +1,127 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (c) 2026 Nota DAW Team and contributors. See AUTHORS and LICENSES/. -->
+<!doctype html><html><head><meta charset="utf-8"><title>specs/161 · Classic-Look themes — mockup</title><style>body[data-theme=studio-dark]{--face:#26282C;--window:#1E1F22;--card:#2B2D31;--text:#E8E9EB;--text2:#92969D;--light:#393C41;--shadow:#141517;--dark:#141517;--edge:#393C41;--border:#45484E;--sel:#FF9F1C;--selText:#17181A;--title1:#303237;--title2:#303237;--titleText:#E8E9EB;--btnTop:#303237;--btnBot:#303237;--hover:#393C41;--lane:#222326;--grid:#3A3C41;--Track1:#7FB87A;--Track4:#6A9FD8;--Track5:#E0A84A;--Track7:#D77A8F;}
+body[data-theme=bevel-light]{--face:#c0c0c0;--window:#ffffff;--card:#c0c0c0;--text:#000000;--text2:#3a3a3a;--light:#dfdfdf;--shadow:#808080;--dark:#000000;--edge:#ffffff;--border:#808080;--sel:#000080;--selText:#ffffff;--title1:#000080;--title2:#1084d0;--titleText:#ffffff;--btnTop:#c0c0c0;--btnBot:#c0c0c0;--hover:#c0c0c0;--lane:#e3e3e3;--grid:#d1d1d1;--Track1:#669362;--Track4:#557fad;--Track5:#b3863b;--Track7:#ac6272;}
+body[data-theme=bevel-dark]{--face:#3c3c3c;--window:#1e1e1e;--card:#3c3c3c;--text:#e4e4e4;--text2:#b2b2b2;--light:#4a4a4a;--shadow:#1a1a1a;--dark:#000000;--edge:#707070;--border:#707070;--sel:#2f62b5;--selText:#ffffff;--title1:#101850;--title2:#2a5a8a;--titleText:#ffffff;--btnTop:#3c3c3c;--btnBot:#3c3c3c;--hover:#3c3c3c;--lane:#2c2c2c;--grid:#424242;--Track1:#7FB87A;--Track4:#6A9FD8;--Track5:#E0A84A;--Track7:#D77A8F;}
+body[data-theme=gel-light]{--face:#ece9d8;--window:#ffffff;--card:#ece9d8;--text:#000000;--text2:#474641;--light:#f6f5ee;--shadow:#aca899;--dark:#716f64;--edge:#ffffff;--border:#7f9db9;--sel:#316ac5;--selText:#ffffff;--title1:#3a93ff;--title2:#0053e1;--titleText:#ffffff;--btnTop:#ffffff;--btnBot:#e3e1d4;--hover:#f8b331;--lane:#f6f5ed;--grid:#d1d1d1;--Track1:#669362;--Track4:#557fad;--Track5:#b3863b;--Track7:#ac6272;}
+body[data-theme=gel-dark]{--face:#37352e;--window:#1f1e1a;--card:#37352e;--text:#ece9dc;--text2:#b6b3a8;--light:#45433a;--shadow:#1a1916;--dark:#8a8674;--edge:#5c594d;--border:#5d7391;--sel:#316ac5;--selText:#ffffff;--title1:#2468c4;--title2:#0a2f78;--titleText:#ffffff;--btnTop:#56534a;--btnBot:#3c3a33;--hover:#c98f24;--lane:#2a2823;--grid:#44433d;--Track1:#7FB87A;--Track4:#6A9FD8;--Track5:#E0A84A;--Track7:#D77A8F;}
+body[data-theme=glass-light]{--face:#f0f0f0;--window:#ffffff;--card:#f0f0f0;--text:#000000;--text2:#484848;--light:#e8e8e8;--shadow:#c8c8c8;--dark:#707070;--edge:#ffffff;--border:#abadb3;--sel:#3399ff;--selText:#ffffff;--title1:#d6e6f7;--title2:#a9c4e0;--titleText:#000000;--btnTop:#f3f3f3;--btnBot:#d2d2d2;--hover:#3c7fb1;--lane:#f8f8f8;--grid:#d1d1d1;--Track1:#669362;--Track4:#557fad;--Track5:#b3863b;--Track7:#ac6272;}
+body[data-theme=glass-dark]{--face:#2d2f33;--window:#1b1d20;--card:#2d2f33;--text:#e6e9ee;--text2:#aeb1b6;--light:#3a3d42;--shadow:#141517;--dark:#7a808a;--edge:#50545b;--border:#4d525a;--sel:#2f7fd1;--selText:#ffffff;--title1:#45596e;--title2:#232f3d;--titleText:#ffffff;--btnTop:#4a4e55;--btnBot:#33363c;--hover:#4f9fd6;--lane:#232529;--grid:#404245;--Track1:#7FB87A;--Track4:#6A9FD8;--Track5:#E0A84A;--Track7:#D77A8F;}
+
+*{box-sizing:border-box;margin:0;padding:0}
+@font-face{font-family:Geist;src:url(../../assets/fonts/Geist-Regular.ttf)}
+@font-face{font-family:Geist;font-weight:600;src:url(../../assets/fonts/Geist-SemiBold.ttf)}
+body{font:11px Geist,sans-serif;font-variant-numeric:tabular-nums;background:#0c0c0d;padding:10px;width:1300px}
+#strip{display:flex;gap:6px;flex-wrap:wrap;color:#ccc;margin-bottom:8px;align-items:center}
+#strip button{font:inherit;padding:3px 8px;background:#2b2d31;color:#ddd;border:1px solid #444;border-radius:5px;cursor:pointer}
+#strip button.on{background:#ff9f1c;color:#111}
+#app{position:relative;width:1280px;height:760px;background:var(--face);color:var(--text);display:grid;grid-template:42px 1fr 290px/230px 1fr;gap:1px;overflow:hidden}
+.bar{grid-column:1/3;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--face)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:24px;min-width:28px;padding:0 9px;border-radius:6px;background:var(--btnTop);color:var(--text)}
+.field{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;background:var(--window)}
+.side{background:var(--face);padding:8px;display:flex;flex-direction:column;gap:6px}
+.list{flex:1;background:var(--window);padding:3px;border-radius:6px}
+.row{display:flex;gap:7px;align-items:center;height:22px;padding:0 7px;border-radius:4px}
+.row.sel,.mi.sel{background:var(--sel);color:var(--selText)}
+.tabs{display:flex;gap:2px}.tab{padding:4px 10px;color:var(--text2)}.tab.on{color:var(--text);background:var(--light);border-radius:6px 6px 0 0}
+.arr{display:grid;grid-template:24px repeat(4,1fr)/150px 1fr;gap:1px;background:var(--shadow)}
+.ruler{grid-column:2;background:var(--face);display:flex}.ruler span{flex:1;padding:6px;border-left:1px solid var(--grid)}
+.corner{background:var(--face)}
+.th{background:var(--face);padding:8px 8px 6px 12px;position:relative}.th:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.th b{display:block;margin-bottom:8px}.th .btn{height:18px;min-width:20px;padding:0 5px;font-size:10px}
+.th.sel{background:var(--light)}
+.lane{background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 129px),var(--window);position:relative}
+.lane:nth-of-type(odd){background-color:var(--lane)}
+.clip{position:absolute;top:3px;bottom:3px;border-radius:6px;background:var(--c);color:#000;padding:3px 7px;font-weight:600}
+.clip.sel{outline:1px solid var(--text);outline-offset:1px}
+.dock{grid-column:1/3;background:var(--face);padding:10px;display:flex;gap:10px}
+.card{width:700px;height:260px;margin-top:4px;background:var(--card);border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
+.head{height:22px;display:flex;align-items:center;gap:8px;padding:0 8px;background:linear-gradient(90deg,var(--title1),var(--title2));color:var(--titleText);font-weight:600}
+.head .btn{height:16px;font-size:10px;font-weight:400}
+.sw{margin-left:auto;width:18px;height:10px;border-radius:3px;background:var(--sel);position:relative;border:1px solid var(--titleText)}.sw:after{content:"";position:absolute;right:1px;top:1px;width:6px;height:6px;background:var(--selText)}
+.body{flex:1;display:grid;grid-template-columns:130px 1fr 190px;gap:6px;padding:6px}
+.sec{background:var(--card);border-radius:7px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.seg{display:flex;background:var(--window);border-radius:7px;padding:2px}.seg span{flex:1;text-align:center;padding:3px;border-radius:5px}.seg span.on{background:var(--sel);color:var(--selText)}
+.graph{background:var(--window);border-radius:6px;flex:1}
+.knobs{display:flex;justify-content:space-around;text-align:center}
+.knob{width:36px;height:36px;border-radius:50%;margin:0 auto 3px;background:conic-gradient(from 225deg,var(--sel) 0 var(--v),var(--border) 0 270deg,transparent 0);padding:4px}
+.knob i{display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(var(--btnTop),var(--btnBot))}
+.slider{display:flex;align-items:center;gap:8px}.track{flex:1;height:9px;background:var(--window);position:relative;border-radius:4px}.track u{position:absolute;left:0;top:0;bottom:0;background:var(--sel)}.track s{position:absolute;top:-3px;width:9px;height:15px;background:var(--btnTop);border-radius:2px}
+.chk{width:13px;height:13px;background:var(--window);display:inline-block;text-align:center;line-height:11px}
+.mix{flex:1;display:flex;gap:6px;margin-top:4px}
+.strip{width:70px;background:var(--card);border-radius:6px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.meter{flex:1;width:10px;background:linear-gradient(to top,#6cc673 0 55%,#f2b53c 55% 68%,var(--window) 68%)}
+.fader{width:4px;height:90px;background:var(--window);position:relative}.fader s{position:absolute;left:-8px;width:20px;height:11px;background:var(--btnTop);border-radius:2px;top:28px}
+.pop{position:absolute;display:none;background:var(--window);border:1px solid var(--border);box-shadow:2px 3px 10px #0006;padding:3px;border-radius:6px}
+.mi{display:flex;justify-content:space-between;padding:4px 10px;width:190px;border-radius:3px}.mi.off{color:var(--text2);opacity:1}
+hr{border:0;border-top:1px solid var(--shadow);margin:3px 4px}
+.dlg{position:absolute;display:none;left:300px;top:70px;width:680px;background:var(--face);border-radius:9px;border:1px solid var(--border);box-shadow:0 10px 40px #0008;overflow:hidden}
+.dlg .head{height:28px}.dlg .x{margin-left:auto;background:var(--btnTop);color:var(--text);width:18px;height:18px;text-align:center;line-height:16px;border-radius:3px}
+.dlg .in{padding:14px;display:flex;flex-direction:column;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tc{border-radius:6px;background:var(--window);padding:5px;border:1px solid var(--border)}.tc.on{outline:2px solid var(--sel)}
+.pv{height:54px;margin-bottom:4px;border:1px solid #0005;overflow:hidden}.pv div{height:11px}.pv p{margin:6px;height:8px}.pv i{display:block;margin:6px;width:40px;height:12px}
+.tip{position:absolute;display:none;left:520px;top:42px;background:#ffffe1;color:#000;border:1px solid #000;padding:3px 7px}
+body[data-theme$=-dark] .tip{background:var(--window);color:var(--text);border-color:var(--border)}
+body[data-state=menu] .pop{display:block}body[data-state=prefs] .dlg{display:block}body[data-state=hover] .tip{display:block}
+.glyph{width:0;height:0;border-left:9px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.sq{width:9px;height:9px;background:currentColor}.dot{width:10px;height:10px;border-radius:50%;background:#d0393f}
+.icon{width:10px;height:10px;border:1.5px solid currentColor;border-radius:2px}
+
+/* ---- Studio Dark: today's flat shell ---- */
+body[data-theme=studio-dark] .btn{background:#ffffff0e}
+body[data-theme=studio-dark] .head{background:var(--title1)}
+body[data-theme=studio-dark] .card{box-shadow:0 1px 2px #0008}
+body[data-theme=studio-dark] .sec{background:#222327}
+body[data-theme=studio-dark] .seg span.on,body[data-theme=studio-dark] .row.sel{background:#4a3b28;color:#ffb547}
+body[data-theme=studio-dark] .sw{border:0}
+
+/* ---- Bevel: two 1px rings, square corners ---- */
+body[data-theme^=bevel] #app *:not(.knob,.knob i,.dot){border-radius:0}
+body[data-theme^=bevel] :is(.btn,.track s,.fader s,.card,.dlg,.pop,.th,.strip,.tab,.x){box-shadow:inset -1px -1px var(--dark),inset 1px 1px var(--edge),inset -2px -2px var(--shadow),inset 2px 2px var(--light)}
+body[data-theme^=bevel] :is(.field,.list,.seg,.graph,.chk,.track,.fader,.arr,.meter,.sec){box-shadow:inset -1px -1px var(--edge),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dark)}
+body[data-theme^=bevel] :is(.btn.press,.btn.on){box-shadow:inset -1px -1px var(--edge),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dark)}
+body[data-theme^=bevel] .card{padding:2px}
+body[data-theme^=bevel] .dlg{padding:3px;border:0}
+
+/* ---- Gel and Glass ---- */
+body:is([data-theme^=gel],[data-theme^=glass]) #app{background-image:linear-gradient(#ffffff0c,transparent 60%)}
+body:is([data-theme^=gel],[data-theme^=glass]) :is(.btn,.track s,.fader s,.x){border:1px solid #24518f;border-radius:3px;box-shadow:inset 0 1px #fff8}
+body[data-theme=gel-dark] :is(.btn,.track s,.fader s,.x){border-color:#6d8fc2;box-shadow:inset 0 1px #fff3}
+body[data-theme^=gel] :is(.btn,.track s,.fader s){background:linear-gradient(#ffffff47,#ffffff00 55%),linear-gradient(var(--btnTop),var(--btnBot))}
+body[data-theme^=glass] :is(.btn,.track s,.fader s,.x){border-color:var(--dark);background:linear-gradient(var(--btnTop),color-mix(in srgb,var(--btnTop) 96%,#000) 48%,var(--btnBot) 52%,var(--btnBot))}
+body[data-theme=glass-light] :is(.btn,.track s,.fader s){box-shadow:inset 0 1px #fffc,inset 0 0 0 1px #fff8}
+body:is([data-theme^=gel],[data-theme^=glass]) :is(.field,.list,.seg,.graph,.chk,.track,.fader,.sec){border:1px solid var(--border);border-radius:3px;box-shadow:inset 0 3px 6px -2px #0002}
+body:is([data-theme^=gel],[data-theme^=glass]) :is(.card,.strip){border:1px solid var(--shadow);border-radius:7px}
+body:is([data-theme^=gel],[data-theme^=glass]) :is(.row.sel,.mi.sel,.seg span.on,.track u,.btn.on){background:linear-gradient(color-mix(in srgb,var(--sel),#fff 15%),color-mix(in srgb,var(--sel),#000 12%));color:var(--selText);border-radius:3px}
+body[data-theme^=glass] :is(.row.sel,.mi.sel,.seg span.on,.track u,.btn.on){background:linear-gradient(#ffffff45 0 50%,#0000 50%),linear-gradient(color-mix(in srgb,var(--sel),#fff 9%),color-mix(in srgb,var(--sel),#000 13%));box-shadow:inset 0 0 0 1px #fff5}
+body:is([data-theme^=gel],[data-theme^=glass]) .head{background:linear-gradient(#ffffff2e,#fff0 45%),linear-gradient(var(--title1),var(--title2))}
+body[data-theme^=glass] .head{background:linear-gradient(115deg,#0000 24%,#ffffff40 30%,#0000 38% 63%,#ffffff26 70%,#0000 77%),linear-gradient(#ffffff55 0 50%,#0000 50%),linear-gradient(var(--title1),var(--title2))}
+body[data-theme=glass-dark] .head{background:linear-gradient(#ffffff14 0 50%,#0000 50%),linear-gradient(var(--title1),var(--title2))}
+body:is([data-theme^=gel],[data-theme^=glass]) .tab.on{box-shadow:inset 0 3px var(--sel);border-radius:3px 3px 0 0}
+body:is([data-theme^=gel],[data-theme^=glass]) .btn.press{background:linear-gradient(color-mix(in srgb,var(--btnBot),#000 7%),color-mix(in srgb,var(--btnTop),#000 7%));box-shadow:none}
+body[data-theme^=gel][data-state=hover] .btn.hv{box-shadow:inset 0 0 0 2px var(--hover),0 0 6px var(--hover)}
+body[data-theme=glass-light][data-state=hover] .btn.hv{background:linear-gradient(#eaf6fd,#a7d9f5);border-color:var(--hover);box-shadow:0 0 6px var(--hover)}
+body[data-theme=glass-dark][data-state=hover] .btn.hv{background:linear-gradient(#40637f,#27465f);border-color:var(--hover);box-shadow:0 0 6px var(--hover)}
+body[data-theme=studio-dark][data-state=hover] .btn.hv{background:var(--hover)}
+</style></head><body>
+<div id="strip">Theme <button data-t="studio-dark">Studio Dark</button><button data-t="bevel-light">Bevel Light</button><button data-t="bevel-dark">Bevel Dark</button><button data-t="gel-light">Gel Light</button><button data-t="gel-dark">Gel Dark</button><button data-t="glass-light">Glass Light</button><button data-t="glass-dark">Glass Dark</button> &nbsp; State <button data-s="rest">Resting</button><button data-s="hover">Hover and tooltip</button><button data-s="menu">Menu</button><button data-s="prefs">Settings</button></div>
+<div id="app">
+<div class="bar"><span class="btn">File</span><span class="btn">Edit</span><span class="btn">View</span><span style="width:250px"></span><span class="btn on"><span class="glyph"></span></span><span class="btn hv"><span class="sq"></span></span><span class="btn press"><span class="dot"></span></span><span class="field">124.00 BPM</span><span class="field">4 / 4</span><span class="field">9. 2. 1</span><span style="flex:1"></span><span class="btn on">Arrangement</span><span class="btn">Session</span><span class="btn">Modular</span></div>
+<div class="side"><div class="tabs"><span class="tab on">Devices</span><span class="tab">Plug-ins</span><span class="tab">Files</span></div><span class="field">Search</span><div class="list"><div class="row"><span class="icon"></span>Nota Volt</div><div class="row"><span class="icon"></span>Nota Vintage</div><div class="row sel"><span class="icon"></span>Nota Auto Filter</div><div class="row"><span class="icon"></span>Nota Arp</div><div class="row"><span class="icon"></span>Nota Vocoder</div><div class="row"><span class="icon"></span>EQ Pro</div><div class="row"><span class="icon"></span>Instrument rack</div><div class="row"><span class="icon"></span>Drum rack</div><div class="row"><span class="icon"></span>Sends</div></div></div>
+<div class="arr"><div class="corner"></div><div class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="th" style="--c:var(--Track1)"><b>Drums</b><span class="btn">M</span> <span class="btn">S</span> <span class="btn"><span class="dot"></span></span></div><div class="lane"><div class="clip" style="--c:var(--Track1);left:0px;width:258px">Break 1</div><div class="clip" style="--c:var(--Track1);left:258px;width:388px">Break 2</div></div><div class="th sel" style="--c:var(--Track4)"><b>Bass</b><span class="btn">M</span> <span class="btn">S</span> <span class="btn"><span class="dot"></span></span></div><div class="lane"><div class="clip sel" style="--c:var(--Track4);left:129px;width:387px">Sub line</div></div><div class="th" style="--c:var(--Track5)"><b>Keys</b><span class="btn">M</span> <span class="btn on">S</span> <span class="btn"><span class="dot"></span></span></div><div class="lane"><div class="clip" style="--c:var(--Track5);left:258px;width:258px">Chords</div><div class="clip" style="--c:var(--Track5);left:645px;width:258px">Chords</div></div><div class="th" style="--c:var(--Track7)"><b>Vocal</b><span class="btn">M</span> <span class="btn">S</span> <span class="btn"><span class="dot"></span></span></div><div class="lane"><div class="clip" style="--c:var(--Track7);left:516px;width:387px">Take 3</div></div></div>
+<div class="dock"><div class="card"><div class="head">Nota Auto Filter <span class="btn">Default</span><span style="font-weight:400">Effect</span><span class="sw"></span></div><div class="body">
+<div class="sec"><div class="seg"><span class="on">LP</span><span>BP</span><span>HP</span></div><div class="knobs"><div><div class="knob" style="--v:170deg"><i></i></div>Freq<br>1.2 k</div><div><div class="knob" style="--v:95deg"><i></i></div>Reso<br>34 %</div></div><div><span class="chk">×</span> Analog drive</div></div>
+<div class="sec"><div class="tabs"><span class="tab on">Response</span><span class="tab">LFO</span><span class="tab">Envelope</span></div><svg class="graph" viewBox="0 0 320 120" preserveAspectRatio="none" style="width:100%;min-height:0;height:118px"><path d="M0 62H130C170 62 185 22 205 24S240 90 320 112" fill="none" stroke="var(--sel)" stroke-width="2"/></svg><div class="slider">Amount<div class="track"><u style="width:62%"></u><s style="left:60%"></s></div>62 %</div></div>
+<div class="sec"><div class="slider">Env<div class="track"><u style="width:30%"></u><s style="left:28%"></s></div>30 %</div><div class="slider">Rate<div class="track"><u style="width:55%"></u><s style="left:53%"></s></div>1/8</div><div style="flex:1"></div><div class="knobs"><div><div class="knob" style="--v:60deg"><i></i></div>Drive<br>2.0</div><div><div class="knob" style="--v:270deg"><i></i></div>Dry/wet<br>100 %</div><div><div class="knob" style="--v:135deg"><i></i></div>Gain<br>0.0</div></div></div></div></div>
+<div class="mix"><div class="strip"><b>Drums</b><div style="display:flex;gap:6px;flex:1"><div class="meter"></div><div class="fader"><s></s></div></div><div><span class="btn" style="height:16px;min-width:18px;padding:0">M</span> <span class="btn" style="height:16px;min-width:18px;padding:0">S</span></div><span style="height:3px;width:100%;background:var(--Track1)"></span></div><div class="strip"><b>Bass</b><div style="display:flex;gap:6px;flex:1"><div class="meter"></div><div class="fader"><s></s></div></div><div><span class="btn" style="height:16px;min-width:18px;padding:0">M</span> <span class="btn" style="height:16px;min-width:18px;padding:0">S</span></div><span style="height:3px;width:100%;background:var(--Track4)"></span></div><div class="strip"><b>Keys</b><div style="display:flex;gap:6px;flex:1"><div class="meter"></div><div class="fader"><s></s></div></div><div><span class="btn" style="height:16px;min-width:18px;padding:0">M</span> <span class="btn" style="height:16px;min-width:18px;padding:0">S</span></div><span style="height:3px;width:100%;background:var(--Track5)"></span></div><div class="strip"><b>Vocal</b><div style="display:flex;gap:6px;flex:1"><div class="meter"></div><div class="fader"><s></s></div></div><div><span class="btn" style="height:16px;min-width:18px;padding:0">M</span> <span class="btn" style="height:16px;min-width:18px;padding:0">S</span></div><span style="height:3px;width:100%;background:var(--Track7)"></span></div></div></div>
+<div class="pop" style="left:48px;top:36px"><div class="mi">Undo<span>Ctrl+Z</span></div><div class="mi off">Redo<span>Ctrl+Shift+Z</span></div><hr><div class="mi sel">Duplicate<span>Ctrl+D</span></div><div class="mi">Split<span>Ctrl+E</span></div><div class="mi">Consolidate<span>Ctrl+J</span></div></div>
+<div class="tip">Stop playback</div>
+<div class="dlg"><div class="head">Settings: Appearance<span class="x">×</span></div><div class="in"><b>Theme</b><div class="cards"><div class="tc" data-pick="studio-dark"><div class="pv" style="background:#26282C"><div style="background:linear-gradient(90deg,#26282C,#26282C)"></div><p style="background:#1E1F22"></p><i style="background:#FF9F1C"></i></div>Studio Dark</div><div class="tc" data-pick="bevel-light"><div class="pv" style="background:#c0c0c0"><div style="background:linear-gradient(90deg,#000080,#1084d0)"></div><p style="background:#ffffff"></p><i style="background:#000080"></i></div>Bevel Light</div><div class="tc" data-pick="bevel-dark"><div class="pv" style="background:#3c3c3c"><div style="background:linear-gradient(90deg,#101850,#2a5a8a)"></div><p style="background:#1e1e1e"></p><i style="background:#2f62b5"></i></div>Bevel Dark</div><div class="tc" data-pick="gel-light"><div class="pv" style="background:#ece9d8"><div style="background:linear-gradient(90deg,#3a93ff,#0053e1)"></div><p style="background:#ffffff"></p><i style="background:#316ac5"></i></div>Gel Light</div><div class="tc" data-pick="gel-dark"><div class="pv" style="background:#37352e"><div style="background:linear-gradient(90deg,#2468c4,#0a2f78)"></div><p style="background:#1f1e1a"></p><i style="background:#316ac5"></i></div>Gel Dark</div><div class="tc" data-pick="glass-light"><div class="pv" style="background:#f0f0f0"><div style="background:linear-gradient(90deg,#d6e6f7,#a9c4e0)"></div><p style="background:#ffffff"></p><i style="background:#3399ff"></i></div>Glass Light</div><div class="tc" data-pick="glass-dark"><div class="pv" style="background:#2d2f33"><div style="background:linear-gradient(90deg,#45596e,#232f3d)"></div><p style="background:#1b1d20"></p><i style="background:#2f7fd1"></i></div>Glass Dark</div></div><div><span class="chk">×</span> Follow system &nbsp; <span class="field">Dark mode: Bevel Dark</span> <span class="field">Light mode: Bevel Light</span></div><div>Look &nbsp;<span class="seg" style="display:inline-flex;width:150px"><span class="on">New</span><span>Classic</span></span> &nbsp;<span style="color:var(--text2)">Bevel, Gel and Glass keep their own corners in both.</span></div><div style="text-align:right"><span class="btn" style="width:80px">Close</span></div></div></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+function set(k,v){document.body.dataset[k]=v;document.querySelectorAll(k=='theme'?'[data-t]':'[data-s]').forEach(b=>b.classList.toggle('on',(b.dataset.t||b.dataset.s)==v));if(k=='theme')document.querySelectorAll('.tc').forEach(c=>c.classList.toggle('on',c.dataset.pick==v))}
+document.querySelectorAll('[data-t],[data-s],[data-pick]').forEach(b=>b.onclick=()=>b.dataset.s?set('state',b.dataset.s):set('theme',b.dataset.t||b.dataset.pick));
+set('theme',q.get('theme')||'bevel-light');set('state',q.get('state')||'rest');
+</script></body></html>

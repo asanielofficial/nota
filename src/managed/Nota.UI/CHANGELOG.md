@@ -6,7 +6,7 @@ The library has the version of the Nota release it is built with. Breaking chang
 
 The first version. Needs .NET 10 and Avalonia 12.
 
-- Four colour themes, your own accent colour, your own theme files, and text sizes.
+- Ten colour themes (four flat, plus Bevel, Gel and Glass in light and dark), your own accent colour, your own theme files, and text sizes.
 - Knobs, sliders, value bars, faders, pan controls, number boxes, pitch and modulation wheels.
 - Switches, segments, search field, colour picker, thin scroll bar.
 - Meters for level and gain reduction.

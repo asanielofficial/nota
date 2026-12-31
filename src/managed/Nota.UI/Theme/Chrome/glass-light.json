@@ -1,0 +1,19 @@
+{
+  "style": "glass",
+  "light": "#e8e8e8",
+  "shadow": "#c8c8c8",
+  "dark": "#707070",
+  "edge": "#ffffff",
+  "border": "#abadb3",
+  "buttonTop": "#f3f3f3",
+  "buttonBottom": "#d2d2d2",
+  "hover": "#3c7fb1",
+  "title1": "#d6e6f7",
+  "title2": "#a9c4e0",
+  "titleText": "#000000",
+  "buttonLine": "#707070",
+  "gloss": "#66FFFFFF",
+  "glossClear": "#00FFFFFF",
+  "rim": "#AAFFFFFF",
+  "shade": "#000000"
+}

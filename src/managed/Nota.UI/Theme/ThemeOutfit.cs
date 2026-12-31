@@ -15,7 +15,7 @@ internal sealed record ThemeOutfit(NotaColourTheme Colours, SkinGeometry Geometr
     /// <summary><paramref name="colours"/>, accent included, with the corners in <paramref name="geometry"/>. Values take
     /// the typeface the geometry names when it is installed, else <paramref name="values"/>.</summary>
     public static ThemeOutfit Of(NotaColourTheme colours, SkinGeometry geometry, FontFamily values) =>
-        new(colours, geometry, geometry.ValuesFamily is { } name && NotaThemes.IsFontInstalled(name) ? new FontFamily(name) : values);
+        new(colours, ClassicChrome.Geometry(colours, geometry), geometry.ValuesFamily is { } name && NotaThemes.IsFontInstalled(name) ? new FontFamily(name) : values);
 
     /// <summary>The resources that are values rather than brushes: Studio's elevation, built from the theme's
     /// colours (geometry is structure — specs/010 data-model § Elevation), and the accent ramp Fluent's own
@@ -44,6 +44,8 @@ internal sealed record ThemeOutfit(NotaColourTheme Colours, SkinGeometry Geometr
                 new[] { new BoxShadow { OffsetY = 1, Blur = 2, Color = Black(.45, .45) } })
             : new BoxShadows(new BoxShadow { Spread = 1, Color = Black(.1, .1) },
                 new[] { new BoxShadow { OffsetY = 1, Blur = 2, Color = Black(.15, .15) } });
+
+        ClassicChrome.Resources(t, res);
 
         res["SystemAccentColor"] = t["SystemAccent"];
         for (int i = 1; i <= 3; i++)

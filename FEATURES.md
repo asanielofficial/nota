@@ -1972,6 +1972,9 @@ audio effects after it keep running and keep their settings; saved with the proj
   semantic hit says why it was found ("warm · pad"). Prefixes `>` `@` `+` `#` `~` (or Tab)
   filter by type; an empty query shows Recent and suggestions for the context. Ranking
   learns from what you use in the palette and the browser.
+- **Bevel, Gel and Glass themes** — light and dark, after
+  [Classic-Look](https://github.com/asanielofficial/Classic-Look): bevelled, gel or glossy
+  buttons and fields, coloured device title bars and a blue selection accent.
 - **Studio look, in colour themes** — **Studio Dark** (neutral studio greys with one
   orange accent; the default, and what a DAW wants for long sessions in a dark room),
   **Studio Light** (the same system in light greys, the orange a shade deeper), and

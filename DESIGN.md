@@ -210,6 +210,16 @@ The fifteen style-guide brushes (§ Colour) shipped in both Ember themes at the 
 starting values unchanged; none is in the bar. Look at them by eye when an Ember ground
 changes.
 
+## Bevel, Gel and Glass
+
+Six built-in themes (specs/161), after
+[Classic-Look](https://github.com/asanielofficial/Classic-Look) (MIT). Unlike every other
+theme they change how surfaces are drawn, not only their colours: they are the accepted
+exception to "no gradients, no glow". A file in `Theme/Chrome/` names the style and its
+surface colours; `Theme/ClassicChrome.cs` adds the control styles, the corners (0 for Bevel,
+3 for Gel and Glass), the depth shadows and the device title fill while such a theme is worn.
+The accent is the style's selection colour. Nothing else may use these recipes.
+
 ## Classic look
 
 **Settings → Appearance → Look** has two options: **New** (this guide, the default) and

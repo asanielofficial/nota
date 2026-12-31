@@ -74,7 +74,11 @@ public static class NotaThemes
 {
     /// <summary>The built-in themes, in the order Preferences lists them. Adding a built-in
     /// theme is its JSON file plus one id here — nothing else names a theme.</summary>
-    internal static readonly string[] BuiltInOrder = { "studio-dark", "studio-light", "ember-graphite", "ember-paper" };
+    internal static readonly string[] BuiltInOrder =
+    {
+        "studio-dark", "studio-light", "ember-graphite", "ember-paper",
+        "bevel-light", "bevel-dark", "gel-light", "gel-dark", "glass-light", "glass-dark",
+    };
 
     /// <summary>Tokens a theme carries that are not palette slots: the shadow colours (their
     /// geometry is Studio structure, built in ThemeOutfit) and Fluent's accent ramp.</summary>

@@ -65,6 +65,8 @@
     <!-- The built-in colour themes (spec 011): one JSON file per theme, the only place a
          colour value lives. Read by NotaThemes; the smoke test reads the same files from disk. -->
     <EmbeddedResource Include="Theme\Themes\*.json" LogicalName="Nota.Themes.%(Filename)%(Extension)" />
+    <!-- The surfaces of the Bevel, Gel and Glass themes (spec 161). -->
+    <EmbeddedResource Include="Theme\Chrome\*.json" LogicalName="Nota.Chrome.%(Filename)%(Extension)" />
     <!-- What each colour token is for (spec 087). -->
     <EmbeddedResource Include="Theme\token-roles.json" LogicalName="Nota.Themes.token-roles.json" />
   </ItemGroup>

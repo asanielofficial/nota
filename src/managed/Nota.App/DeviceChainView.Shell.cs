@@ -237,6 +237,10 @@ public sealed partial class DeviceChainView
             power.Child = bypass;
         }
 
+        // Bevel, Gel and Glass give the title strip its own fill and ink (spec 161).
+        name.BindResource(TextBlock.ForegroundProperty, "Chrome.TitleText");
+        badge.BindResource(TextBlock.ForegroundProperty, "Chrome.TitleSub");
+
         var right = new Grid { ColumnSpacing = 8 };
         right.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         right.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
@@ -266,6 +270,7 @@ public sealed partial class DeviceChainView
             Padding = new Thickness(DeviceCardKit.CardPad + 4, 0, DeviceCardKit.CardPad + 4, 0), Child = headerGrid,
             Cursor = s.CanMove && SelectableKind(s.Kind) ? new Cursor(StandardCursorType.SizeAll) : null,
         };
+        headerBar.BindResource(Border.BackgroundProperty, "Chrome.Title");
         if (!s.Utility) ToolTip.SetTip(headerBar, s.CanMove ? Loc.T("device_chain.shell.drag_to_reorder_double_click")
             : s.IsInstrument ? Loc.T("device_chain.shell.click_to_select_double_click") : Loc.T("device_chain.shell.double_click_to_fold_right"));
 

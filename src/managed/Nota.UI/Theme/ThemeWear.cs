@@ -27,6 +27,7 @@ internal static class ThemeWear
     {
         NotaPalette.Apply(theme);
         foreach (var (key, value) in ThemeOutfit.Resources(theme)) app.Resources[key] = value;
+        ClassicChrome.Wear(app, theme);
     }
 
     /// <summary>Wear <paramref name="outfit"/> in every open view.</summary>
