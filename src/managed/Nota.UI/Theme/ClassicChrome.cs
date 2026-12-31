@@ -214,7 +214,7 @@ internal static class ClassicChrome
         // Fields are sunken.
         Add(x => x.OfType<TextBox>().Class("field").Template().OfType<Border>().Name("PART_BorderElement"),
             new Setter(Border.BoxShadowProperty, sunken));
-        Add(x => x.OfType<ComboBox>().Template().OfType<Border>().Name("Background"),
+        Add(x => x.OfType<ComboBox>().Template().OfType<Border>().Name(nameof(Border.Background)),
             new Setter(Border.BoxShadowProperty, raised));
         return styles;
     }
