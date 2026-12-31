@@ -27,7 +27,9 @@ Entry categories: `Added`, `Changed`, `Fixed`, `Removed`.
 - **Bevel, Gel and Glass themes** (light and dark), after
   [Classic-Look](https://github.com/asanielofficial/Classic-Look): square two-tone bevels,
   or gradient and glossy buttons with a hover glow, coloured device title bars and the
-  style's selection blue as the accent. The four existing themes look as before.
+  style's selection blue as the accent. Gel and Glass also have glossy title bars, shaded
+  knob caps, the tab line on top and a light across the window. The four existing themes
+  look as before.
 - Editing cursors show the active note tool, clip loop and stretch handles, curve bends, Ratchet steps, pan and zoom (#1473).
 - **Preset panel on every device** (#1567). Click the preset name in a device's header for a panel with
   search, categories and your own presets, in place of the long menu.

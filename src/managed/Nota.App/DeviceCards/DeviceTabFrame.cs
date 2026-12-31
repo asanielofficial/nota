@@ -42,6 +42,7 @@ internal static class DeviceTabFrame
                 Padding = new Thickness(9, 0), BorderThickness = new Thickness(0, 0, 0, 2), BorderBrush = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand),
                 Child = new TextBlock { Text = tabs.Tabs[i], FontSize = 9, Foreground = TextTertiary, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center },
             };
+            button.BindResource(Border.BorderThicknessProperty, "Chrome.TabLine");   // on top in Gel and Glass
             button.PointerPressed += (_, _) => tabs.Select(index);
             buttons[i] = button;
             bar.Children.Add(button);

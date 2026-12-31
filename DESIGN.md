@@ -218,7 +218,10 @@ theme they change how surfaces are drawn, not only their colours: they are the a
 exception to "no gradients, no glow". A file in `Theme/Chrome/` names the style and its
 surface colours; `Theme/ClassicChrome.cs` adds the control styles, the corners (0 for Bevel,
 3 for Gel and Glass), the depth shadows and the device title fill while such a theme is worn.
-The accent is the style's selection colour. Nothing else may use these recipes.
+The accent is the style's selection colour. Selected rows and menu items are filled with it.
+Gel and Glass also gloss the device title bar (Glass adds two reflections), shade the knob
+caps, put the tab's accent line on top and light the window face from above, at the
+strengths of Classic-Look's effects table. Nothing else may use these recipes.
 
 ## Classic look
 

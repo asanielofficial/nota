@@ -267,7 +267,7 @@ public sealed partial class DeviceChainView
         var headerBar = new Border
         {
             Height = DeviceCardKit.HeaderH, Background = ShellHdr,
-            Padding = new Thickness(DeviceCardKit.CardPad + 4, 0, DeviceCardKit.CardPad + 4, 0), Child = headerGrid,
+            Child = TitleLayers(headerGrid, new Thickness(DeviceCardKit.CardPad + 4, 0, DeviceCardKit.CardPad + 4, 0)),
             Cursor = s.CanMove && SelectableKind(s.Kind) ? new Cursor(StandardCursorType.SizeAll) : null,
         };
         headerBar.BindResource(Border.BackgroundProperty, "Chrome.Title");
@@ -401,4 +401,14 @@ public sealed partial class DeviceChainView
     private int IndexOfId(string id)
     { if (CurrentDevices is not { } d) return -1; int n = d.GetPluginParameterCount(-1); for (int i = 0; i < n; i++) if (d.GetPluginParameterId(-1, i) == id) return i; return -1; }
 
+    // A styled theme's title bar carries a gloss and, on Glass, reflections; other themes' are clear.
+    private static Panel TitleLayers(Grid content, Thickness inset)
+    {
+        var streak = new Border { IsHitTestVisible = false };
+        streak.BindResource(Border.BackgroundProperty, "Chrome.TitleStreak");
+        var gloss = new Border { IsHitTestVisible = false };
+        gloss.BindResource(Border.BackgroundProperty, "Chrome.TitleGloss");
+        content.Margin = inset;
+        return new Panel { Children = { streak, gloss, content } };
+    }
 }

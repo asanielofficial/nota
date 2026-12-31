@@ -273,7 +273,7 @@ public sealed class Knob : RangedValueControl, IResettableControl
         }
 
         // The centre cap, devices only.
-        if (!_flat) ctx.DrawEllipse(Cap, new Pen(CapEdge, 1), new Point(cx, cy), d / 2 - 5, d / 2 - 5);
+        if (!_flat) ctx.DrawEllipse(ClassicChrome.KnobCap ?? Cap, new Pen(CapEdge, 1), new Point(cx, cy), d / 2 - 5, d / 2 - 5);
 
         // Pointer from the centre to the arc.
         double a = (StartDeg + frac * SweepDeg) * Math.PI / 180.0;

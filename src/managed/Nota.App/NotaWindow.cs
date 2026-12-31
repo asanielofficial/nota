@@ -42,6 +42,12 @@ public abstract class NotaWindow : Window
         // Body + learn glass share the space below the title bar (glass on top).
         var bodyLayer = new Panel();
         bodyLayer.Children.Add(_bodyHost);
+        foreach (var key in new[] { "Chrome.WindowGradient", "Chrome.WindowSheen" })
+        {
+            var face = new Border { IsHitTestVisible = false };
+            face.BindResource(Border.BackgroundProperty, key);
+            bodyLayer.Children.Add(face);
+        }
         bodyLayer.Children.Add(_learnGlass);
         bodyLayer.Children.Add(OverlayLayer);
 

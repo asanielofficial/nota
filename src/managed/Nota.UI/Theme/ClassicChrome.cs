@@ -15,6 +15,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 
@@ -74,6 +75,12 @@ internal static class ClassicChrome
         res["Chrome.Title"] = NotaPalette.DeviceHeader;
         res["Chrome.TitleText"] = NotaPalette.TextPrimary;
         res["Chrome.TitleSub"] = NotaPalette.TextTertiary;
+        // Overlays and the tab accent line: nothing, and the ordinary underline.
+        res["Chrome.TitleGloss"] = Brushes.Transparent;
+        res["Chrome.TitleStreak"] = Brushes.Transparent;
+        res["Chrome.WindowGradient"] = Brushes.Transparent;
+        res["Chrome.WindowSheen"] = Brushes.Transparent;
+        res["Chrome.TabLine"] = new Thickness(0, 0, 0, 2);
         if (Find(theme) is not { } p) return;
 
         res["Chrome.Title"] = Title(p);
@@ -86,6 +93,38 @@ internal static class ClassicChrome
         res["Shadow.Section"] = sunken;
         res["Shadow.Groove"] = sunken;
         res["Shadow.Sunken"] = sunken;
+        if (p.Style == ChromeStyle.Bevel) return;
+
+        // Strengths after Classic-Look's effects table; reflections are halved on dark themes.
+        bool glass = p.Style == ChromeStyle.Glass, dark = theme.IsDark;
+        Color White(double a) => Alpha(p["gloss"], a);
+        res["Chrome.TabLine"] = new Thickness(0, 3, 0, 0);
+        res["Chrome.TitleGloss"] = glass
+            ? Vertical((White(dark ? .08 : .33), 0), (White(dark ? .08 : .33), .5), (White(0), .5), (White(0), 1))
+            : Vertical((White(dark ? .09 : .18), 0), (White(0), .45), (White(0), 1));
+        res["Chrome.WindowGradient"] = Vertical((White(glass ? .06 : .03), 0), (White(0), .6), (White(0), 1));
+        if (!glass) return;
+        double k = dark ? .5 : 1;
+        res["Chrome.TitleStreak"] = Slant(1, 12,
+            (White(0), 0), (White(0), .24), (White(.25 * k), .30), (White(0), .38),
+            (White(0), .63), (White(.15 * k), .70), (White(0), .77), (White(0), 1));
+        res["Chrome.WindowSheen"] = Slant(.38, .38, (White(.22 * k), 0), (White(0), 1));
+    }
+
+    /// <summary>The knob cap of a Gel or Glass theme, a gradient like its buttons; null otherwise.</summary>
+    public static IBrush? KnobCap { get; private set; }
+
+    private static Color Alpha(Color c, double a) => Color.FromArgb((byte)Math.Round(a * 255), c.R, c.G, c.B);
+
+    private static LinearGradientBrush Slant(double x, double y, params (Color Colour, double At)[] stops)
+    {
+        var b = new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(x, y, RelativeUnit.Relative),
+        };
+        foreach (var (colour, at) in stops) b.GradientStops.Add(new GradientStop(colour, at));
+        return b;
     }
 
     private static BoxShadow Line(Color colour, double offset) =>
@@ -131,23 +170,18 @@ internal static class ClassicChrome
         };
     }
 
-    private static IBrush Title(Palette p)
-    {
-        var b = new LinearGradientBrush
-        {
-            StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
-            EndPoint = new RelativePoint(1, 0, RelativeUnit.Relative),
-        };
-        b.GradientStops.Add(new GradientStop(p["title1"], 0));
-        b.GradientStops.Add(new GradientStop(p["title2"], 1));
-        return b;
-    }
+    // Bevel's title fades left to right, Gel's and Glass's top to bottom.
+    private static IBrush Title(Palette p) => p.Style == ChromeStyle.Bevel
+        ? Slant(1, 0, (p["title1"], 0), (p["title2"], 1))
+        : Vertical((p["title1"], 0), (p["title2"], 1));
 
     /// <summary>Swaps the control styles for <paramref name="theme"/>'s, or takes them off.</summary>
     public static void Wear(Application app, NotaColourTheme theme)
     {
         if (_worn is not null) app.Styles.Remove(_worn);
-        _worn = Find(theme) is { } p ? Build(p, theme) : null;
+        var palette = Find(theme);
+        _worn = palette is { } p ? Build(p, theme) : null;
+        KnobCap = palette is { Style: not ChromeStyle.Bevel } g ? Surface(g, g["buttonTop"], g["buttonBottom"]) : null;
         // Added last, so a plain style here wins over the plain style in NotaTheme; class and
         // pseudo-class styles (record, solo, ghost…) keep their own fills.
         if (_worn is not null) app.Styles.Add(_worn);
@@ -216,6 +250,35 @@ internal static class ClassicChrome
             new Setter(Border.BoxShadowProperty, sunken));
         Add(x => x.OfType<ComboBox>().Template().OfType<Border>().Name(nameof(Border.Background)),
             new Setter(Border.BoxShadowProperty, raised));
+
+        // Selected rows and the menu highlight are drawn like the picked segment.
+        var ink = new SolidColorBrush(theme["TextOnAccent"]);
+        foreach (var list in new[] { "browser", "plugin-table" })
+        {
+            Selector Row(Selector? x) => x.OfType<ListBox>().Class(list).Descendant().OfType<ListBoxItem>().Class(":selected");
+            Add(x => Row(x).Template().OfType<ContentPresenter>().Name(Presenter),
+                new Setter(ContentPresenter.BackgroundProperty, picked));
+            Add(Row, new Setter(TemplatedControl.ForegroundProperty, ink));
+            // Names, tags and icons carry their own ink, so they are told too.
+            Add(x => Row(x).Descendant().OfType<TextBlock>(), new Setter(TextBlock.ForegroundProperty, ink));
+            Add(x => Row(x).Descendant().OfType<Glyph>(), new Setter(Glyph.ForegroundProperty, ink));
+        }
+        Add(x => x.OfType<ComboBoxItem>().Class(":selected").Template().OfType<ContentPresenter>(),
+            new Setter(ContentPresenter.BackgroundProperty, picked),
+            new Setter(ContentPresenter.ForegroundProperty, ink));
+        Add(x => x.OfType<MenuItem>().Class(":selected").Not(y => y.Class("inline")).Not(y => y.Class(":disabled"))
+                .Template().OfType<Border>().Name("PART_LayoutRoot"),
+            new Setter(Border.BackgroundProperty, picked));
+        // The menu bar's own triggers keep their quiet highlight.
+        Add(x => x.OfType<Menu>().Child().OfType<MenuItem>().Class(":selected").Template().OfType<Border>().Name("PART_LayoutRoot"),
+            new Setter(Border.BackgroundProperty, NotaPalette.SurfaceRaised));
+
+        // Gel and Glass tabs carry their accent line on top.
+        if (p.Style != ChromeStyle.Bevel)
+            Add(x => x.OfType<TabItem>().Template().OfType<Border>().Name("PART_SelectedPipe"),
+                new Setter(Layoutable.VerticalAlignmentProperty, VerticalAlignment.Top),
+                new Setter(Layoutable.HeightProperty, 3d),
+                new Setter(Border.BackgroundProperty, new SolidColorBrush(accent)));
         return styles;
     }
 }

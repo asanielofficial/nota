@@ -218,6 +218,7 @@ internal static class CardLayout
                 Padding = new Thickness(9, 0), BorderThickness = new Thickness(0, 0, 0, 2), BorderBrush = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand),
                 Child = new TextBlock { Text = tabs[i], FontSize = 9, Foreground = TextTertiary, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center },
             };
+            b.BindResource(Border.BorderThicknessProperty, "Chrome.TabLine");   // on top in Gel and Glass
             b.PointerPressed += (_, _) => { sel = iv; Hi(); Show(iv); changed(iv); };
             btns[i] = b;
             bar.Children.Add(b);

@@ -803,6 +803,9 @@
       </Grid>
     </Grid>
   </DockPanel>
+    <!-- A Gel or Glass theme's light across the window face; clear in every other theme. -->
+    <Border Background="{DynamicResource Chrome.WindowGradient}" IsHitTestVisible="False"/>
+    <Border Background="{DynamicResource Chrome.WindowSheen}" IsHitTestVisible="False"/>
     <!-- MIDI-learn glass: highlights mappable controls + captures the learn click. -->
     <app:MidiLearnOverlay x:Name="LearnOverlay" IsHitTestVisible="False"/>
     <!-- Command palette + its toast (MainWindow.Palette.cs); empty until ⌘⇧P. -->

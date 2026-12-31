@@ -29,6 +29,7 @@ internal static class InstrumentTabStrip
                 Padding = new Thickness(8, 0), BorderThickness = new Thickness(0, 0, 0, 2),
                 Cursor = new Cursor(StandardCursorType.Hand), Child = tb,
             };
+            cell.BindResource(Border.BorderThicknessProperty, "Chrome.TabLine");   // on top in Gel and Glass
             cell.PointerPressed += (_, e) =>
             {
                 if (!e.GetCurrentPoint(cell).Properties.IsLeftButtonPressed) return;

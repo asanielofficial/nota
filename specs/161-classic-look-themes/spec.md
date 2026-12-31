@@ -21,13 +21,16 @@ the accent. Picking any earlier theme restores exactly what it looked like befor
 - **FR-004** Device title bars use the style's title gradient and title ink.
 - **FR-005** The accent is the style's selection colour.
 - **FR-006** Every new theme passes the existing readability and accent checks.
+- **FR-008** Gel and Glass title bars are glossed (Glass also carries two reflections), and the
+  window face is lightly lit from the top.
+- **FR-009** Gel and Glass knob caps are gradients, and the current tab's accent line is on top.
+- **FR-010** Selected browser rows, list choices and menu items are drawn with the selection
+  surface and the ink for it.
 - **FR-007** The four existing themes are unchanged.
 
 ## Out of scope
 
-Classic-Look's other six colours. An upstream pull request. Compared with the mockup, the
-first version leaves out the gloss on title bars, gradient knob caps, the accent line on
-tabs, gradient list rows and the highlight across the window face.
+Classic-Look's other six colours. An upstream pull request.
 
 ## Success criteria
 
