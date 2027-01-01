@@ -2,7 +2,7 @@
 # Nota — full feature list
 
 A consolidated list of what Nota (a cross-platform DAW) can do, as of version
-**0.64.1** (plus changes in development on `main`). This document describes what is
+**0.65.1** (plus changes in development on `main`). This document describes what is
 implemented in the code, not what is planned. Sources: `CHANGELOG.md`, `README.md`,
 `ARCHITECTURE.md`.
 
@@ -39,7 +39,8 @@ Contents
   With **Automatic** or **EGL**, Nota prefers native Wayland and falls back to X11.
   **GLX**, **Vulkan**, **CPU** and safe graphics mode require X11 or XWayland.
   Distributed as a portable **AppImage** (`Nota-<version>-<arch>`) that runs on any distro
-  with glibc ≥ 2.28 (RHEL/Alma/Rocky 8+, Debian 10+, Ubuntu 18.10+). On **NixOS** (or any
+  with glibc ≥ 2.28 (RHEL/Alma/Rocky 8+, Debian 10+, Ubuntu 18.10+), and as an **RPM**
+  (`Nota-<version>-<arch>.rpm`, package `nota-daw`) for Fedora, RHEL and openSUSE. On **NixOS** (or any
   Linux with Nix) `nix run github:nota-daw/nota` builds and runs a Nix package from the
   flake (x86_64 / aarch64), and `nix develop` / `devenv shell` give a development shell with
   the build tools. Settings live in
@@ -179,7 +180,8 @@ own window — see
   recording into the arrangement (audio and MIDI); split at the cursor or across a
   selection (Cmd/Ctrl+E cuts every track in the selection); clip scrubbing on the ruler.
   ⌘A selects every clip; moving several selected clips is one undo step. ← / → nudge the
-  selected clips by the grid step (⌥← / ⌥→ by a 64th), ⌥↑ / ⌥↓ move them to the next track
+  selected clips by the grid step (⌥← / ⌥→ by a 64th, ⌘⌥← / ⌘⌥→ by 10 samples, with ⇧ by
+  1 sample), ⌥↑ / ⌥↓ move them to the next track
   that takes them; clips dropped below the last track make a **New track** per source track,
   with the same instrument, devices and mix.
   Command-drag (Ctrl-drag on Windows and Linux) on a clip body previews independent copies
@@ -491,7 +493,10 @@ own window — see
   - The instrument card selects too: **Replace…** swaps it for any built-in instrument, an
     empty Instrument Rack or Drum Rack, or an installed plug-in, clips and effects kept; a
     copied instrument pasted on another instrument track replaces that track's; deleting the
-    instrument deletes its track (asking first when it has clips).
+    instrument leaves an empty instrument track.
+  - **Empty instrument track**: **Drop an instrument here** in the chain opens the browser on
+    Instruments, or takes a dropped or double-clicked instrument. Settings → Editing →
+    **Default instrument on new track** starts new tracks with Nota Volt or empty.
   - **Move to track ▸** in a device's menu, or dragging its header onto a track in the
     Arrangement or a Session column, moves it there with its automation; ⌥ copies instead.
     The instrument replaces the other track's instrument and its own track goes.
@@ -841,8 +846,12 @@ own window — see
   the knobs a 128 × 48 dot-matrix display shows a picture of the page — filter curves over the
   live spectrum, envelopes, oscillators, LFOs, EQ and dynamics curves, Reverb's tail with your
   audio's measured tail, delay taps, modulation sweeps, notes for MIDI effects — for every
-  built-in device (plug-ins and racks show their knobs as bars); turning a knob puts its name
-  and value on the top row. Nota renders the dots and sends them, so every client shows the
+  built-in device (plug-ins and racks show their knobs as bars), with all eight knobs on a line under
+  it; turning a knob puts its name and value, in the units of the device's card, on the top row.
+  A Drum Rack's **Pad** page shows the wave of the pad played last with its playhead, and its eight
+  knobs turn that pad. Each track has an entry before its devices, with volume, pan and sends: an audio
+  track shows the wave of the clip that plays, a group the sound of its tracks. Groups are in the
+  track list. Nota renders the dots and sends them, so every client shows the
   same picture. **Follow** (per phone) makes Macros go wherever the controller goes; on its side
   the phone lines the knobs up in one row under a larger display, and the display opens full
   screen.
@@ -1758,15 +1767,16 @@ audio effects after it keep running and keep their settings; saved with the proj
 - **Plug-in visibility** in Settings. Enable or disable installed variants by name,
   vendor, format and type. Rank formats and review duplicate deactivations before
   applying them. Saved projects retain access to every installed variant.
-- **Downloads** (Settings → Downloads, formerly Get Plug-ins) — open-source VST3 plugins
+- **Downloads** (Settings → Downloads, formerly Get Plug-ins) — open-source VST3, CLAP, LV2 and VST2 plugins
   from the [Nota plugin registry](https://github.com/nota-daw/nota-plugins-registry)
   (Surge XT, Dexed, Dragonfly Reverb, CHOW Tape Model, Stochas …), installed, updated and
   removed with a click (checksum-verified; archives only, installers never run). Instant
-  search and filters with counts, macOS / Windows / Linux icons per plugin (hover for the
+  search, filters by kind and by format with counts, macOS / Windows / Linux icons per plugin (hover for the
   supported processors), download sizes, and plugins this computer can't install listed
   last with the reason. A progress bar with **Cancel** stays at the bottom of Settings while
   an install runs. A project that needs a missing registry plugin offers to install it and
-  reopens with its saved settings. Plugins are found even when installed in a different
+  reopens with its saved settings. Until then a missing plugin, also in a rack, stays as a
+  card with its settings kept (an instrument is silent). Plugins are found even when installed in a different
   folder than on the computer that saved the project.
 - **AI Models** (Settings → Downloads, third side): **htdemucs** (Separate Stems, MIT) and
   **basic-pitch** (Convert to MIDI, Apache-2.0), plus the **ONNX Runtime** 1.23.2 library they
@@ -1782,7 +1792,8 @@ audio effects after it keep running and keep their settings; saved with the proj
   Removing a downloaded device skill brings back the built-in one.
 - **Plugin device card** in two sizes: the small card shows vendor, format, parameter count
   and latency with Open editor (a toggle: Close editor while the window is open; a window
-  that fails to open is reported in the status bar) and Save preset; the full card adds every parameter as a knob
+  that fails to open is reported in the status bar), Save preset and, where the plugin has
+  a sidechain, its source; the full card adds every parameter as a knob
   (with filter and pages, the plugin's own value text, double-click for its default) and a
   sidechain source where the plugin has one. Once the plugin's window has been open, the
   card stands on a picture of it (the whole small card, the info column of the full one),
@@ -2519,7 +2530,8 @@ security boundary or make the session read-only.
   report where a change begins and ends, so an app can make it one undo step.
   Level and gain reduction meters, a colour picker, context-menu rows and a base for filter graphs are there too.
   The **Nota.UI Showcase** app (`showcase/`) shows the palettes, type, text states, shapes,
-  icons and each control in every state, with code to copy. It runs on the desktop and in a browser.
+  icons and each control in every state, with code to copy. It runs on the desktop, in a browser,
+  on Android and on iOS.
 - **Tests**: an engine smoke test after every build, and a performance gate on engine
   pull requests: instruction counts (fails above 1%) and timing (above 15%) per scenario
   against the base branch, plus an idle-CPU check on all three OSes

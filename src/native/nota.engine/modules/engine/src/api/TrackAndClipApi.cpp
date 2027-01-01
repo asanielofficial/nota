@@ -110,6 +110,14 @@ Engine::Track Engine::TrackCollection::addPluginInstrument(int32_t catalogIndex)
     const int32_t id = p->runtime.devices().addPluginInstrumentTrack(catalogIndex);
     return id > 0 ? Track(impl_, id) : Track{};
 }
+
+Engine::Track Engine::TrackCollection::addMissingPluginInstrument(
+    const std::string& identifier, const std::string& name) {
+    auto p = impl_.lock();
+    if (!p) return {};
+    const int32_t id = p->runtime.devices().addMissingInstrumentTrack(identifier, name);
+    return id > 0 ? Track(impl_, id) : Track{};
+}
 int32_t Engine::TrackCollection::duplicate(int32_t trackId) {
     auto p = impl_.lock();
     return p ? p->runtime.tracks().duplicateTrack(trackId) : -1;
@@ -266,6 +274,10 @@ bool Engine::TrackCollection::sampleInfo(int64_t sampleId, engine::SampleInfo& o
 int64_t Engine::TrackCollection::sampleRead(int64_t sampleId, float* out, int64_t cap) const {
     auto p = impl_.lock();
     return p ? p->runtime.tracks().sampleRead(sampleId, out, cap) : 0;
+}
+int32_t Engine::TrackCollection::samplePeaks(int64_t sampleId, float* outMinMax, int32_t maxPoints) const {
+    auto p = impl_.lock();
+    return p ? p->runtime.tracks().samplePeaks(sampleId, outMinMax, maxPoints) : 0;
 }
 int32_t Engine::TrackCollection::createNoteExpr(const engine::ExprPointData* points, int32_t count) {
     auto p = impl_.lock();
