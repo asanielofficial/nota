@@ -590,7 +590,7 @@ internal sealed class OperatorInstrumentCard : IInstrumentCard
             {
                 bool on = i == tab;
                 tabCells[i].Background = on ? NotaPalette.SurfaceRaised : Brushes.Transparent;
-                tabCells[i].BorderBrush = on ? Brass : Brushes.Transparent;
+                tabCells[i].BorderBrush = on ? Brass : Brushes.Transparent; tabCells[i].Classes.Set("tabOn", on);
                 tabTexts[i].Foreground = on ? TextPrimary : TextTertiary;
                 tabTexts[i].FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
                 bodies[i].IsVisible = on;
@@ -679,7 +679,7 @@ internal sealed class OperatorInstrumentCard : IInstrumentCard
             {
                 bool on = i == railTab;
                 railCells[i].Background = on ? NotaPalette.SurfaceRaised : Brushes.Transparent;
-                railCells[i].BorderBrush = on ? Brass : Brushes.Transparent;
+                railCells[i].BorderBrush = on ? Brass : Brushes.Transparent; railCells[i].Classes.Set("tabOn", on);
                 railTexts[i].Foreground = on ? TextPrimary : TextTertiary;
                 railTexts[i].FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
                 railBodies[i].IsVisible = on;

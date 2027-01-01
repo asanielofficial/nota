@@ -1060,7 +1060,7 @@ internal static class ConsortTabFrame
             for (int i = 0; i < tabs.Length; i++)
             {
                 bool on = i == selection.Selected;
-                btns[i].Background = on ? NotaPalette.SurfaceCard : Brushes.Transparent; btns[i].BorderBrush = on ? NotaPalette.Accent : Brushes.Transparent;
+                btns[i].Background = on ? NotaPalette.SurfaceCard : Brushes.Transparent; btns[i].BorderBrush = on ? NotaPalette.Accent : Brushes.Transparent; btns[i].Classes.Set("tabOn", on);
                 var tb = (TextBlock)btns[i].Child!; tb.Foreground = on ? NotaPalette.TextPrimary : NotaPalette.TextTertiary; tb.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
             }
         }

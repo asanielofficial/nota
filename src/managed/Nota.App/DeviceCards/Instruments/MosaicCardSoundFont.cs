@@ -150,6 +150,7 @@ internal static class MosaicCardSoundFont
                 BorderBrush = on ? Brass : Brushes.Transparent,
                 Cursor = new Cursor(StandardCursorType.Hand), Child = tb,
             };
+            cell.Classes.Set("tabOn", on);   // Gel and Glass add a line on top
             cell.PointerPressed += (_, e) =>
             {
                 if (!e.GetCurrentPoint(cell).Properties.IsLeftButtonPressed) return;

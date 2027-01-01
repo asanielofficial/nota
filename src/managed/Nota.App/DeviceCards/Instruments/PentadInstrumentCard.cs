@@ -546,7 +546,7 @@ internal sealed class PentadInstrumentCard : IInstrumentCard
                 for (int i = 0; i < tabs.Length; i++)
                 {
                     bool on = i == sel;
-                    btns[i].Background = on ? TabBg : Brushes.Transparent; btns[i].BorderBrush = on ? Amber : Brushes.Transparent;
+                    btns[i].Background = on ? TabBg : Brushes.Transparent; btns[i].BorderBrush = on ? Amber : Brushes.Transparent; btns[i].Classes.Set("tabOn", on);
                     var tb = (TextBlock)btns[i].Child!; tb.Foreground = on ? NotaPalette.TextPrimary : MutedC; tb.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
                 }
             }

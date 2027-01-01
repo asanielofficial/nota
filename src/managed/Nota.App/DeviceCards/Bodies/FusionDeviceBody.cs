@@ -103,7 +103,7 @@ internal sealed partial class FusionDevicePanels(DeviceCardContext context, Effe
             {
                 bool on = i == selected;
                 buttons[i].Background = on ? Card2 : Brushes.Transparent;
-                buttons[i].BorderBrush = on ? Brass : Brushes.Transparent;
+                buttons[i].BorderBrush = on ? Brass : Brushes.Transparent; buttons[i].Classes.Set("tabOn", on);
                 var tb = (TextBlock)buttons[i].Child!;
                 tb.Foreground = on ? NotaPalette.TextPrimary : TextTertiary;
                 tb.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;

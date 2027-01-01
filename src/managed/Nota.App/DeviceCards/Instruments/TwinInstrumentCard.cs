@@ -1041,7 +1041,7 @@ internal sealed class TwinInstrumentCard : IInstrumentCard
             for (int i = 0; i < TabNames.Length; i++)
             {
                 bool on = i == tab;
-                tabCells[i].BorderBrush = on ? Brass : Brushes.Transparent;
+                tabCells[i].BorderBrush = on ? Brass : Brushes.Transparent; tabCells[i].Classes.Set("tabOn", on);
                 tabTexts[i].Foreground = on ? NotaPalette.TextHeading : TextTertiary;
                 bodies[i].IsVisible = on;
             }

@@ -143,6 +143,7 @@ internal sealed partial class RackCardView
                 BorderBrush = on ? Brass : Brushes.Transparent, Background = on ? NotaPalette.SurfaceRaised : Brushes.Transparent,
                 Cursor = new Cursor(StandardCursorType.Hand), Child = tb,
             };
+            cell.Classes.Set("tabOn", on);   // Gel and Glass add a line on top
             cell.PointerPressed += (_, e) =>
             {
                 if (!e.GetCurrentPoint(cell).Properties.IsLeftButtonPressed) return;

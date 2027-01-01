@@ -248,7 +248,7 @@ internal sealed class ArpMidiBody : IMidiDeviceBody
                 {
                     bool on = (i == 1) == grid.Groove;
                     tabs[i].b.Background = on ? Chip : Brushes.Transparent;
-                    tabs[i].b.BorderBrush = on ? Brass : Brushes.Transparent;
+                    tabs[i].b.BorderBrush = on ? Brass : Brushes.Transparent; tabs[i].b.Classes.Set("tabOn", on);
                     tabs[i].tb.Foreground = on ? NotaPalette.TextPrimary : Cap;
                     tabs[i].tb.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
                 }

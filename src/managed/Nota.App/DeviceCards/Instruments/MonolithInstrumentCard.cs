@@ -379,7 +379,7 @@ internal sealed class MonolithInstrumentCard : IInstrumentCard
         Control TabInner(string[] tabs, Control? extras, ContentControl host, Func<int, Control> body, bool centered)
         {
             int sel = 0; var btns = new Border[tabs.Length];
-            void Hi() { for (int i = 0; i < tabs.Length; i++) { bool on = i == sel; btns[i].Background = on ? TabBg : Brushes.Transparent; btns[i].BorderBrush = on ? Amber : Brushes.Transparent; ((TextBlock)btns[i].Child!).Foreground = on ? TxtC : MutedC; } }
+            void Hi() { for (int i = 0; i < tabs.Length; i++) { bool on = i == sel; btns[i].Background = on ? TabBg : Brushes.Transparent; btns[i].BorderBrush = on ? Amber : Brushes.Transparent; btns[i].Classes.Set("tabOn", on); ((TextBlock)btns[i].Child!).Foreground = on ? TxtC : MutedC; } }
             var bar = new StackPanel { Orientation = Orientation.Horizontal };
             for (int i = 0; i < tabs.Length; i++)
             { int iv = i; var b = new Border { Padding = new Thickness(10, 0), BorderThickness = new Thickness(0, 0, 0, 2), BorderBrush = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Stretch, HorizontalAlignment = centered ? HorizontalAlignment.Stretch : HorizontalAlignment.Left, Child = new TextBlock { Text = tabs[i], FontSize = 9, FontWeight = FontWeight.SemiBold, Foreground = MutedC, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center } }; if (centered) b.Width = double.NaN; b.PointerPressed += (_, _) => { sel = iv; Hi(); host.Content = body(iv); }; btns[i] = b; bar.Children.Add(b); }

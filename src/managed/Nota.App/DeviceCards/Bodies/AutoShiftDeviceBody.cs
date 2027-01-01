@@ -684,7 +684,7 @@ internal sealed class AutoShiftDeviceBody : IDeviceBody
                 {
                     bool on = i == sel;
                     btns[i].Background = on ? Card2 : Brushes.Transparent;
-                    btns[i].BorderBrush = on ? Brass : Brushes.Transparent;
+                    btns[i].BorderBrush = on ? Brass : Brushes.Transparent; btns[i].Classes.Set("tabOn", on);
                     var tb = (TextBlock)btns[i].Child!;
                     tb.Foreground = on ? NotaPalette.TextPrimary : TextTertiary;
                     tb.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
